@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e14" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0a0e14" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Portal Móvil" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/jpeg" href="brand/profile_kobibaby.jpg" />
+  <title>Portal Móvil · Fathi · Álvaro · Youssef</title>
+  <style>
+    :root {
+      --bg: #0a0e14;
+      --surface: #121822;
+      --surface-2: #182130;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6fb;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --green-ink: #042410;
+      --blue: #3b82f6;
+      --indigo: #6366f1;
+      --amber: #f59e0b;
+      --pink: #ec4899;
+      --rose: #f43f5e;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior: none;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      overscroll-behavior: none;
+    }
+
+    input, textarea, select { font-size: 16px; }
+
+    button, a, [role="button"], .chip, .tab-btn, .top-tab {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(10, 14, 20, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 12px 10px;
+    }
+
+    .header-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .cloud-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cloud-pill.syncing {
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+    .cloud-pill.warn {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .top-switch {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 9px;
+    }
+
+    .top-tab {
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 2px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.15;
+      transition: background 140ms ease, color 140ms ease, transform 100ms var(--ease);
+    }
+    .top-tab:active { transform: scale(0.96); }
+    .top-tab .t-cnt {
+      font-size: 10px;
+      opacity: 0.85;
+      font-weight: 800;
+    }
+    .top-tab.active.fathi-top { background: var(--blue); color: #fff; }
+    .top-tab.active.alvaro-top { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); color: #fff; }
+    .top-tab.active.youssef-top { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #1c1000; }
+    .top-tab.active.today-top { background: var(--green); color: var(--green-ink); }
+
+    .chips-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      padding-bottom: 2px;
+    }
+    .chips-bar::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 100ms var(--ease), background 120ms ease, color 120ms ease;
+    }
+    .chip:active { transform: scale(0.96); }
+    .chip.active { background: #f8fafc; color: #0a0e14; border-color: #f8fafc; }
+    .chip.chip-flow.active { background: #38bdf8; color: #041e2e; border-color: #7dd3fc; }
+    .chip.chip-wan.active { background: #fbbf24; color: #1c1000; border-color: #fde68a; }
+    .chip.chip-ig.active { background: #ec4899; color: #fff; border-color: #f472b6; }
+    .chip.chip-tt.active { background: #f59e0b; color: #1c1000; border-color: #fcd34d; }
+
+    .main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 13px;
+    }
+
+    .summary-card {
+      background: linear-gradient(145deg, #151e2c 0%, #101620 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .summary-title { font-size: 16.5px; font-weight: 800; }
+    .summary-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .summary-sub { margin-top: 6px; font-size: 12.8px; color: #cbd5e1; line-height: 1.45; }
+
+    .owner-rules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .rule-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e2e8f0;
+    }
+    .rule-pill.data { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.38); color: #86efac; }
+    .rule-pill.es { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.42); color: #fde68a; }
+    .rule-pill.us { background: rgba(59,130,246,0.16); border-color: rgba(59,130,246,0.42); color: #93c5fd; }
+    .rule-pill.ig { background: rgba(236,72,153,0.16); border-color: rgba(236,72,153,0.42); color: #fbcfe8; }
+
+    .today-export-box {
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.16), rgba(99, 102, 241, 0.10));
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .today-export-title { font-size: 15px; font-weight: 800; margin-bottom: 6px; color: #e0e7ff; }
+    .today-preview {
+      width: 100%;
+      min-height: 110px;
+      max-height: 220px;
+      background: rgba(10, 14, 20, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 10px 0;
+      resize: vertical;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 16px;
+      transition: opacity 260ms var(--ease), transform 260ms var(--ease);
+    }
+    .card.auto-hiding { opacity: 0; transform: scale(0.96); pointer-events: none; }
+    .card.uploaded { border-color: rgba(34, 197, 94, 0.35); background: #101919; }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+    .badge.usa { background: rgba(59, 130, 246, 0.16); border-color: rgba(59, 130, 246, 0.4); color: #93c5fd; }
+    .badge.spain { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+    .badge.ttl { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.3); color: #fcd34d; }
+    .badge.ok { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.4); color: #86efac; }
+    .badge.eng-wan { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+    .badge.eng-flow { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+    .badge.own-alvaro { background: rgba(236, 72, 153, 0.16); border-color: rgba(236, 72, 153, 0.45); color: #fbcfe8; }
+    .badge.own-youssef { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+    .badge.own-fathi { background: rgba(59, 130, 246, 0.18); border-color: rgba(59, 130, 246, 0.45); color: #bfdbfe; }
+
+    .card-title { font-size: 15px; font-weight: 800; line-height: 1.35; margin-bottom: 10px; color: #ffffff; }
+
+    .video-box {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: center;
+      max-height: 390px;
+    }
+    video { width: 100%; max-height: 390px; object-fit: contain; background: #000; }
+
+    .field-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .text-box {
+      background: #0b1017;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #f1f5f9;
+      margin-bottom: 10px;
+      word-break: break-word;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .text-box.comment-box { border-color: rgba(245, 158, 11, 0.28); background: rgba(245, 158, 11, 0.06); color: #fef3c7; }
+
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 6px; }
+    .btn {
+      min-height: 48px;
+      border: 0;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 100ms var(--ease), opacity 120ms ease;
+    }
+    .btn:active { transform: scale(0.97); opacity: 0.92; }
+    .btn-full { grid-column: 1 / -1; }
+    .btn-dl { background: var(--green); color: var(--green-ink); }
+    .btn-copy { background: var(--blue); }
+    .btn-comment { background: #d97706; color: #fff; }
+    .btn-share { background: var(--indigo); }
+    .btn-copied { background: #0d9488 !important; color: #fff !important; }
+    .btn-mark {
+      background: var(--surface-2);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      min-height: 44px;
+      font-size: 13px;
+    }
+    .btn-mark.is-done { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.4); color: #86efac; }
+
+    .vid-plat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .vid-plat-btn {
+      padding: 7px 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .vid-plat-btn.done {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #86efac;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 18px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(12, 17, 25, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 7px 10px calc(9px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 2px;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+    .tab-btn:active { transform: scale(0.96); }
+    .tab-btn.active.fathi-tab { background: var(--blue); border-color: #60a5fa; color: #fff; }
+    .tab-btn.active.alvaro-tab { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); border-color: #f472b6; color: #fff; }
+    .tab-btn.active.youssef-tab { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-color: #fbbf24; color: #1c1000; }
+    .tab-btn.active.today-tab { background: var(--green); border-color: #4ade80; color: var(--green-ink); }
+
+    .brand-hero {
+      background: linear-gradient(155deg, #162033 0%, #101622 100%);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 20px;
+      padding: 18px 16px 16px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .brand-name-big { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .brand-sub { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    .acc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .acc-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .acc-avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex: 0 0 82px;
+      border: 2.5px solid rgba(255,255,255,0.25);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.42);
+      background: #1e293b;
+    }
+    .acc-meta { min-width: 0; flex: 1; }
+    .acc-top-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .acc-title { font-size: 18px; font-weight: 900; color: #f8fafc; line-height: 1.2; }
+    .acc-handle-sub { font-size: 13.5px; font-weight: 700; color: #93c5fd; margin-top: 2px; }
+
+    .mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+    }
+    .mini-left { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .mini-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .mini-val { font-size: 14px; font-weight: 800; color: #f8fafc; word-break: break-word; }
+    .mini-note { font-size: 11.5px; color: #94a3b8; margin: -2px 2px 10px; line-height: 1.4; }
+
+    .bio-clean {
+      background: rgba(10, 14, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #f1f5f9;
+      white-space: pre-line;
+      margin: 6px 0 12px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .btn-mini {
+      flex: 0 0 auto;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(59,130,246,0.18);
+      color: #bfdbfe;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-mini.btn-copied { background: var(--green); color: var(--green-ink); border-color: var(--green); }
+
+    .plat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .plat-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .plat-pill.done { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.55); color: #86efac; }
+
+    .btn-dismiss-acc {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-restore-acc {
+      display: block;
+      margin: 14px auto 4px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(16px);
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms var(--ease);
+      z-index: 60;
+      white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="top-row">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>Portal Móvil</span>
+        </div>
+        <button type="button" class="cloud-pill" id="cloudBadge" onclick="forceRefreshPortal()">🔄 Actualizar</button>
+      </div>
+      <div class="top-switch">
+        <button type="button" class="top-tab fathi-top" id="topFathi" onclick="setTab('fathi')"><span>📱 Fathi</span><span class="t-cnt" id="cntFathiTop">0</span></button>
+        <button type="button" class="top-tab alvaro-top" id="topAlvaro" onclick="setTab('alvaro')"><span>📱 Álvaro</span><span class="t-cnt" id="cntAlvaroTop">0</span></button>
+        <button type="button" class="top-tab youssef-top" id="topYoussef" onclick="setTab('youssef')"><span>📱 Youssef</span><span class="t-cnt" id="cntYoussefTop">0</span></button>
+        <button type="button" class="top-tab today-top" id="topToday" onclick="setTab('today')"><span>✅ Hoy</span><span class="t-cnt" id="cntTodayTop">0</span></button>
+      </div>
+      <div class="chips-bar" id="engineBar"></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="summary-card" id="summaryCard">
+      <div class="summary-top">
+        <div class="summary-title" id="summaryTitle">Cargando vídeos...</div>
+        <div class="summary-meta" id="summaryMeta"></div>
+      </div>
+      <div class="summary-sub" id="summarySub"></div>
+      <div class="owner-rules" id="ownerRules"></div>
+    </div>
+
+    <div id="todayExportSlot"></div>
+    <div id="videoList"></div>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-inner">
+      <button type="button" class="tab-btn fathi-tab" id="tabFathi" onclick="setTab('fathi')"><span>📱 Fathi</span><span id="cntFathi">0</span></button>
+      <button type="button" class="tab-btn alvaro-tab" id="tabAlvaro" onclick="setTab('alvaro')"><span>📱 Álvaro</span><span id="cntAlvaro">0</span></button>
+      <button type="button" class="tab-btn youssef-tab" id="tabYoussef" onclick="setTab('youssef')"><span>📱 Youssef</span><span id="cntYoussef">0</span></button>
+      <button type="button" class="tab-btn today-tab" id="tabToday" onclick="setTab('today')"><span>✅ Hoy</span><span id="cntToday">0</span></button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const LOG_KEY = "portal_movil_uploaded_v2";
+    const RESTORED_KEY = "portal_movil_restored_v1";
+    const PENDING_OPS_KEY = "portal_movil_pending_ops_v1";
+    const SYNC_URL_FALLBACK = "https://textdb.dev/api/data/pm_sync_4346cfaaf9bc9001b06528bb9481c77f";
+    const BRAND_DONE_KEY = "portal_movil_brand_done_v2";
+    const BRAND_HIDDEN_KEY = "portal_movil_brand_hidden_v3";
+    const LAST_TAB_KEY = "portal_movil_last_tab_v1";
+    const VID_PLAT_KEY = "portal_movil_vid_plats_v1";
+
+    let MANIFEST = { videos: [] };
+
+    function normalizeOwnerTab(val) {
+      const s = String(val || "").toLowerCase().replace(/^#/, "");
+      if (s === "fathi" || s === "mio") return "fathi";
+      if (s === "alvaro" || s === "madre" || s === "oppo") return "alvaro";
+      if (s === "youssef" || s === "hermano") return "youssef";
+      if (s === "hoy" || s === "today") return "today";
+      return "";
+    }
+
+    function initialTab() {
+      const fromHash = normalizeOwnerTab(location.hash);
+      if (fromHash) return fromHash;
+      try {
+        const fromSaved = normalizeOwnerTab(localStorage.getItem(LAST_TAB_KEY));
+        if (fromSaved) return fromSaved;
+      } catch (e) {}
+      return "fathi";
+    }
+
+    let ACTIVE_TAB = initialTab();
+    let ACTIVE_ENGINE = "all"; // all | ig_en | tiktok_es | flow | wan
+
+    function getBrandDone() { try { return JSON.parse(localStorage.getItem(BRAND_DONE_KEY) || "{}"); } catch (e) { return {}; } }
+    function getBrandHidden() { try { return JSON.parse(localStorage.getItem(BRAND_HIDDEN_KEY) || "{}"); } catch (e) { return {}; } }
+    function getVidPlats() { try { return JSON.parse(localStorage.getItem(VID_PLAT_KEY) || "{}"); } catch (e) { return {}; } }
+
+    function toggleVidPlat(vid, plat) {
+      const st = getVidPlats();
+      const k = `${vid}_${plat}`;
+      st[k] = !st[k];
+      localStorage.setItem(VID_PLAT_KEY, JSON.stringify(st));
+      showToast(st[k] ? `✅ ${plat} marcado` : `↩️ ${plat} desmarcado`);
+      render();
+    }
+
+    function hideBrandAcc(accId) {
+      const h = getBrandHidden();
+      h[accId] = true;
+      localStorage.setItem(BRAND_HIDDEN_KEY, JSON.stringify(h));
+      showToast("🧹 Perfil ocultado");
+      render();
+    }
+
+    function restoreHiddenBrands() {
+      localStorage.removeItem(BRAND_HIDDEN_KEY);
+      showToast("↩️ Perfil restaurado");
+      render();
+    }
+
+    function toggleBrandDone(accId, platform) {
+      const st = getBrandDone();
+      const key = `${accId}_${platform}`;
+      st[key] = !st[key];
+      localStorage.setItem(BRAND_DONE_KEY, JSON.stringify(st));
+      showToast(st[key] ? `✅ ${platform.toUpperCase()} creada` : `↩️ ${platform.toUpperCase()} desmarcada`);
+      render();
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getUploadLog() { try { return JSON.parse(localStorage.getItem(LOG_KEY) || "{}"); } catch (e) { return {}; } }
+    function saveUploadLog(obj) { localStorage.setItem(LOG_KEY, JSON.stringify(obj)); }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function daysLeft(expiresIso) {
+      if (!expiresIso) return 7;
+      return Math.ceil((new Date(expiresIso).getTime() - Date.now()) / 86400000);
+    }
+
+    function getActiveVideos() {
+      const now = Date.now();
+      return (MANIFEST.videos || []).filter(v => !v.expires_at || new Date(v.expires_at).getTime() > now);
+    }
+
+    function copyText(text, btn) {
+      const onDone = () => {
+        showToast("✓ Copiado al portapapeles");
+        if (btn) {
+          const orig = btn.innerHTML;
+          btn.classList.add("btn-copied");
+          btn.innerHTML = "✓ ¡Copiado!";
+          setTimeout(() => { btn.classList.remove("btn-copied"); btn.innerHTML = orig; }, 1500);
+        }
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    const SHARED_FILE_CACHE = new Map();
+    let REMOTE_DELETED = {};
+    let REMOTE_RESTORED = {};
+    let CLOUD_SYNCED_ONCE = false;
+    let SYNC_IN_FLIGHT = false;
+    let SYNC_NEEDED_AGAIN = false;
+
+    function getSyncUrl() {
+      return (MANIFEST && MANIFEST.sync_url) || SYNC_URL_FALLBACK || "";
+    }
+    function getPendingOps() {
+      try { return JSON.parse(localStorage.getItem(PENDING_OPS_KEY) || "{}"); } catch (e) { return {}; }
+    }
+    function savePendingOps(ops) {
+      try { localStorage.setItem(PENDING_OPS_KEY, JSON.stringify(ops)); } catch (e) {}
+    }
+    function getRestoredMap() {
+      try { return JSON.parse(localStorage.getItem(RESTORED_KEY) || "{}"); } catch (e) { return {}; }
+    }
+    function saveRestoredMap(obj) {
+      try { localStorage.setItem(RESTORED_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    function setCloudBadge(mode, label) {
+      const b = document.getElementById("cloudBadge");
+      if (!b) return;
+      b.classList.remove("syncing", "warn");
+      if (mode === "syncing") b.classList.add("syncing");
+      if (mode === "warn") b.classList.add("warn");
+      b.textContent = label;
+    }
+
+    function crdtMerge(cloudDel, cloudRes, pendingOps) {
+      const delOut = {};
+      const resOut = {};
+      const allIds = new Set([
+        ...Object.keys(cloudDel || {}),
+        ...Object.keys(cloudRes || {}),
+        ...Object.keys(pendingOps || {})
+      ]);
+      for (const vid of allIds) {
+        const cDel = (cloudDel && cloudDel[vid]) || null;
+        const cDelTs = cDel ? Number(cDel.ts || 1) : 0;
+        const cResTs = Number((cloudRes && cloudRes[vid]) || 0);
+        const op = (pendingOps && pendingOps[vid]) || null;
+        const pDelTs = (op && op.op === "del") ? Number(op.ts || Date.now()) : 0;
+        const pResTs = (op && op.op === "res") ? Number(op.ts || Date.now()) : 0;
+
+        const bestDelTs = Math.max(cDelTs, pDelTs);
+        const bestResTs = Math.max(cResTs, pResTs);
+        if (bestResTs > 0) resOut[vid] = bestResTs;
+        if (bestDelTs > bestResTs) {
+          const chosen = (pDelTs >= cDelTs && op && op.entry) ? { ...op.entry, ts: bestDelTs } : { ...(cDel || { id: vid }), ts: bestDelTs };
+          delOut[vid] = chosen;
+        }
+      }
+      return { deleted: delOut, restored: resOut };
+    }
+
+    function syncSigOf(delMap, resMap) {
+      const dKeys = Object.keys(delMap || {}).sort();
+      const rKeys = Object.keys(resMap || {}).sort().map(k => k + ":" + resMap[k]);
+      return JSON.stringify([dKeys, rKeys]);
+    }
+
+    async function syncCloud(manual = false) {
+      const u = getSyncUrl();
+      if (!u) return false;
+      if (SYNC_IN_FLIGHT) {
+        SYNC_NEEDED_AGAIN = true;
+        return false;
+      }
+      SYNC_IN_FLIGHT = true;
+      if (manual || Object.keys(getPendingOps()).length > 0) {
+        setCloudBadge("syncing", "🔄 Sincronizando...");
+      }
+      try {
+        const prevLogSig = syncSigOf(getUploadLog(), getRestoredMap());
+        const r = await fetch(u + "?nocache=" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), { cache: "no-store" });
+        if (!r.ok) throw new Error("GET " + r.status);
+        const txt = (await r.text()).trim();
+        let cloudDel = {};
+        let cloudRes = {};
+        if (txt) {
+          const parsed = JSON.parse(txt);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.deleted && typeof parsed.deleted === "object") cloudDel = parsed.deleted;
+            if (parsed.restored && typeof parsed.restored === "object") cloudRes = parsed.restored;
+          }
+        }
+
+        const pendingSnapshot = getPendingOps();
+        const merged = crdtMerge(cloudDel, cloudRes, pendingSnapshot);
+        const cloudNorm = crdtMerge(cloudDel, cloudRes, {});
+        const needPost = (Object.keys(pendingSnapshot).length > 0) &&
+          (syncSigOf(merged.deleted, merged.restored) !== syncSigOf(cloudNorm.deleted, cloudNorm.restored));
+
+        if (needPost) {
+          const pr = await fetch(u, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({
+              deleted: merged.deleted,
+              restored: merged.restored,
+              updated_at: new Date().toISOString()
+            }),
+            keepalive: true
+          });
+          if (!pr.ok) throw new Error("POST " + pr.status);
+          // Clear ONLY ops that were already included in pendingSnapshot (preserve any newer click during await)
+          const curOps = getPendingOps();
+          for (const [k, snapOp] of Object.entries(pendingSnapshot)) {
+            if (curOps[k] && Number(curOps[k].ts || 0) <= Number(snapOp.ts || 0)) {
+              delete curOps[k];
+            }
+          }
+          savePendingOps(curOps);
+        } else if (Object.keys(pendingSnapshot).length > 0) {
+          // Already matched cloud -> clear stale pending ops
+          const curOps = getPendingOps();
+          for (const [k, snapOp] of Object.entries(pendingSnapshot)) {
+            if (curOps[k] && Number(curOps[k].ts || 0) <= Number(snapOp.ts || 0)) {
+              delete curOps[k];
+            }
+          }
+          savePendingOps(curOps);
+        }
+
+        // Re-apply any new op added while awaiting network
+        const finalMerged = crdtMerge(merged.deleted, merged.restored, getPendingOps());
+        REMOTE_DELETED = finalMerged.deleted;
+        REMOTE_RESTORED = finalMerged.restored;
+        CLOUD_SYNCED_ONCE = true;
+        saveUploadLog(finalMerged.deleted);
+        saveRestoredMap(finalMerged.restored);
+
+        const nowLabel = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        setCloudBadge("ok", `🟢 Sync ${nowLabel}`);
+
+        const newLogSig = syncSigOf(finalMerged.deleted, finalMerged.restored);
+        if (manual || newLogSig !== prevLogSig) {
+          render();
+        }
+        return true;
+      } catch (e) {
+        setCloudBadge("warn", "⚠️ Reintentando...");
+        return false;
+      } finally {
+        SYNC_IN_FLIGHT = false;
+        if (SYNC_NEEDED_AGAIN || Object.keys(getPendingOps()).length > 0) {
+          SYNC_NEEDED_AGAIN = false;
+          setTimeout(() => syncCloud(false), 600);
+        }
+      }
+    }
+
+    function queueSyncOp(vid, entryOrNull) {
+      const ts = Date.now();
+      const ops = getPendingOps();
+      const log = getUploadLog();
+      const resMap = getRestoredMap();
+      if (entryOrNull) {
+        const stamped = { ...entryOrNull, ts };
+        ops[vid] = { op: "del", ts, entry: stamped };
+        log[vid] = stamped;
+        REMOTE_DELETED[vid] = stamped;
+      } else {
+        ops[vid] = { op: "res", ts };
+        delete log[vid];
+        delete REMOTE_DELETED[vid];
+        resMap[vid] = ts;
+        REMOTE_RESTORED[vid] = ts;
+      }
+      savePendingOps(ops);
+      saveUploadLog(log);
+      saveRestoredMap(resMap);
+      syncCloud(false);
+    }
+
+    function buildLogEntry(v) {
+      return {
+        id: v.id,
+        ts: Date.now(),
+        date: todayKey(),
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        owner: v.owner_label || v.owner_key || "mio",
+        engine: v.engine_label || v.engine_key || "flow",
+        account: v.account_id || "",
+        title: v.title || v.id,
+        caption: v.caption || "",
+        pinned_comment: v.pinned_comment || ""
+      };
+    }
+
+    function isOwnerTab(tab) {
+      return tab === "fathi" || tab === "alvaro" || tab === "youssef";
+    }
+
+    function markUploadedAuto(v, reasonMsg) {
+      const log = getUploadLog();
+      if (log[v.id]) return;
+      const entry = buildLogEntry(v);
+      queueSyncOp(v.id, entry);
+
+      const card = Array.from(document.querySelectorAll("article.card")).find(el => el.dataset.vid === v.id);
+      if (card && isOwnerTab(ACTIVE_TAB)) {
+        card.classList.add("auto-hiding");
+        showToast(reasonMsg || "✅ Borrado en los 3 móviles");
+        setTimeout(() => render(), 280);
+      } else {
+        showToast(reasonMsg || "✅ Borrado en los 3 móviles");
+        render();
+      }
+    }
+
+    function bustUrl(u) {
+      if (!u) return "";
+      const v = (MANIFEST && MANIFEST.build_ts) ? MANIFEST.build_ts : Date.now();
+      return u + (u.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(v);
+    }
+
+    function onNativeDownloadClick(v, el) {
+      el.innerHTML = "✓ Descargado";
+      const log = getUploadLog();
+      const entry = log[v.id] || buildLogEntry(v);
+      queueSyncOp(v.id, entry);
+      showToast("⬇️ Descargado · sincronizando los 3 móviles");
+
+      const card = Array.from(document.querySelectorAll("article.card")).find(c => c.dataset.vid === v.id);
+      if (card && isOwnerTab(ACTIVE_TAB)) {
+        setTimeout(() => {
+          card.classList.add("auto-hiding");
+          setTimeout(() => render(), 280);
+        }, 1200);
+      } else {
+        setTimeout(() => render(), 600);
+      }
+    }
+
+    async function fetchVideoWithProgress(url, btn, timeoutMs = 45000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const sep = url.includes("?") ? "&" : "?";
+        const res = await fetch(url + sep + "dl=" + Date.now(), { cache: "no-store", signal: ctrl.signal });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const total = Number(res.headers.get("Content-Length") || 0);
+        if (!res.body || !res.body.getReader) return await res.blob();
+        const reader = res.body.getReader();
+        const chunks = [];
+        let loaded = 0, lastPct = -1;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          loaded += value.byteLength;
+          if (total > 0) {
+            const pct = Math.min(99, Math.round((loaded / total) * 100));
+            if (pct !== lastPct) { lastPct = pct; btn.innerHTML = `⏳ ${pct}%...`; }
+          }
+        }
+        return new Blob(chunks, { type: "video/mp4" });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function shareVideo(v, btn) {
+      if (btn.dataset.busy === "1") return;
+      const orig = btn.dataset.origLabel || "📤 Compartir a App";
+      btn.dataset.origLabel = orig;
+      const cached = SHARED_FILE_CACHE.get(v.id);
+      if (cached && navigator.canShare && navigator.canShare({ files: [cached] })) {
+        try {
+          await navigator.share({ files: [cached], title: v.title, text: v.caption });
+          btn.innerHTML = orig;
+          markUploadedAuto(v, "📤 Enviado · borrado en todos los móviles");
+          return;
+        } catch (e) { btn.innerHTML = orig; return; }
+      }
+      btn.dataset.busy = "1";
+      btn.innerHTML = "⏳ 0%...";
+      try {
+        const blob = await fetchVideoWithProgress(bustUrl(v.video_url), btn);
+        const file = new File([blob], v.filename, { type: "video/mp4" });
+        SHARED_FILE_CACHE.set(v.id, file);
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: v.title, text: v.caption });
+            btn.innerHTML = orig;
+            markUploadedAuto(v, "📤 Enviado · borrado en todos los móviles");
+          } catch (shareErr) {
+            if (shareErr && shareErr.name === "NotAllowedError") {
+              btn.innerHTML = "📤 ¡Listo! Toca otra vez";
+              showToast("✓ Cargado: toca de nuevo para guardar");
+            } else {
+              btn.innerHTML = orig;
+            }
+          }
+        } else {
+          showToast("Pulsa ⬇️ Descargar MP4");
+          btn.innerHTML = orig;
+        }
+      } catch (e) {
+        showToast("Usa ⬇️ Descargar MP4");
+        btn.innerHTML = orig;
+      } finally {
+        btn.dataset.busy = "0";
+      }
+    }
+
+    function toggleUploadedToday(v) {
+      const log = getUploadLog();
+      if (log[v.id]) {
+        queueSyncOp(v.id, null);
+        showToast("↩️ Devuelto a pendientes en los 3 móviles");
+      } else {
+        const entry = buildLogEntry(v);
+        queueSyncOp(v.id, entry);
+        showToast("✅ Borrado en los 3 móviles (guardado en Hoy)");
+      }
+      render();
+    }
+
+    function buildTodayTextDump(todayEntries) {
+      const tDate = todayKey();
+      const lines = [`=== TEXTOS SUBIDOS HOY (${tDate}) · ${todayEntries.length} VÍDEOS ===`, ""];
+      todayEntries.forEach((item, i) => {
+        lines.push(`#${i + 1} [${item.owner || ""} · ${item.engine || ""}] (${item.time || ""})`);
+        if (item.title) lines.push(`TÍTULO: ${item.title}`);
+        if (item.caption) lines.push(`CAPTION:\n${item.caption}`);
+        if (item.pinned_comment) lines.push(`1.º COMENTARIO:\n${item.pinned_comment}`);
+        lines.push("----------------------------------------");
+      });
+      return lines.join("\n");
+    }
+
+    function setTab(tab) {
+      ACTIVE_TAB = tab;
+      ACTIVE_ENGINE = "all";
+      try { localStorage.setItem(LAST_TAB_KEY, tab); } catch (e) {}
+      render();
+      syncCloud(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setEngine(eng) {
+      ACTIVE_ENGINE = eng;
+      render();
+    }
+
+    const OWNER_META = {
+      fathi: {
+        title: "📱 Fathi (IG 🇺🇸 + TikTok 🇪🇸)",
+        sub: "Instagram en inglés 🇺🇸 (FB/YT también inglés si alguna vez subes) + TikTok en español 🇪🇸. Filtra abajo por red en 1 toque.",
+        pills: [
+          { cls: "ig", text: "📸 IG · 🇺🇸 Inglés (FB/YT 🇺🇸)" },
+          { cls: "es", text: "🎵 TikTok · 🇪🇸 Español" },
+          { cls: "data", text: "📶 Usar datos móviles" }
+        ]
+      },
+      alvaro: {
+        title: "📱 Álvaro · KobiBaby (🌍 TODO 🇺🇸 Inglés)",
+        sub: "TODO 100 % inglés en las 4 redes (Instagram, TikTok, YouTube y Facebook) con envío Worldwide Shipping. Ubicación: Miami Beach / NY.",
+        pills: [
+          { cls: "us", text: "🇺🇸 TODO Inglés · 🌍 Worldwide" },
+          { cls: "ig", text: "📸 IG · 🎵 TikTok · ▶️ YT · 📘 FB" },
+          { cls: "data", text: "📶 Hotspot (Modo Avión 10s)" }
+        ]
+      },
+      youssef: {
+        title: "📱 Youssef (🇪🇸 TODO Español)",
+        sub: "TODO 100 % en español para España (Navidad + Reyes). Sube el mismo vídeo a las 4 redes siempre con datos móviles.",
+        pills: [
+          { cls: "es", text: "🇪🇸 TODO Español" },
+          { cls: "ig", text: "📸 IG · 🎵 TikTok · 📘 FB · ▶️ YT" },
+          { cls: "data", text: "📶 SIEMPRE datos móviles" }
+        ]
+      }
+    };
+
+    function renderOwnerBrandSlot(tab) {
+      const bk = MANIFEST.brand_kit;
+      if (!bk || !Array.isArray(bk.accounts)) return "";
+      const matching = bk.accounts.filter(a => (a.owner_key || "") === tab);
+      if (!matching.length) return "";
+      const hidden = getBrandHidden();
+      const visible = matching.filter(a => !hidden[a.id]);
+      const hiddenCount = matching.length - visible.length;
+      if (!visible.length) {
+        return `<button type="button" class="btn-restore-acc" style="margin:0 auto 14px;" onclick="restoreHiddenBrands()">↩️ Mostrar datos y foto de marca (${hiddenCount})</button>`;
+      }
+      const doneMap = getBrandDone();
+      const platLabels = { ig: "Instagram", yt: "YouTube", fb: "Facebook", tt: "TikTok" };
+      return visible.map(acc => {
+        const avUrl = bustUrl(acc.avatar_url || bk.avatar_url || "");
+        const avFile = acc.avatar_filename || bk.avatar_filename || "profile_kobibaby.jpg";
+        const plats = acc.platforms || ["ig", "yt", "fb", "tt"];
+        return `
+          <article class="acc-card" style="border-color: rgba(236, 72, 153, 0.35);" id="acc-${escapeHtml(acc.id)}" data-acc="${escapeHtml(acc.id)}">
+            <div class="acc-header">
+              <img class="acc-avatar" src="${escapeHtml(avUrl)}" alt="${escapeHtml(acc.display_name)}" />
+              <div class="acc-meta">
+                <div class="acc-top-badges">
+                  <span class="badge usa">${escapeHtml(acc.flag || "🇺🇸")} ${escapeHtml(acc.market_label || "Marca Oficial")}</span>
+                </div>
+                <div class="acc-title">${escapeHtml(acc.display_name)}</div>
+                <div class="acc-handle-sub">${escapeHtml(acc.handle)}</div>
+              </div>
+            </div>
+
+            <div class="mini-row">
+              <div class="mini-left"><span class="mini-lbl">Nombre</span><span class="mini-val">${escapeHtml(acc.display_name)}</span></div>
+              <button type="button" class="btn-mini js-b-name">📋 Copiar</button>
+            </div>
+
+            <div class="mini-row">
+              <div class="mini-left"><span class="mini-lbl">Usuario</span><span class="mini-val">${escapeHtml(acc.handle)}</span></div>
+              <button type="button" class="btn-mini js-b-handle">📋 Copiar</button>
+            </div>
+            ${acc.alt_handles ? `<div class="mini-note">Si estuviera pillado: <b>${escapeHtml(acc.alt_handles)}</b></div>` : ""}
+            ${acc.note ? `<div class="mini-note">💡 ${escapeHtml(acc.note)}</div>` : ""}
+
+            <div class="field-label">Descripción / Bio (válida para IG, YT, FB y TikTok)</div>
+            <div class="bio-clean">${escapeHtml(acc.bio)}</div>
+
+            <div class="btn-grid">
+              <a class="btn btn-dl js-b-dl" href="${escapeHtml(avUrl)}&dl=1" download="${escapeHtml(avFile)}">⬇️ Descargar Foto</a>
+              <button type="button" class="btn btn-copy js-b-bio">📋 Copiar Bio</button>
+            </div>
+
+            <div class="plat-row">
+              ${plats.map(pl => {
+                const ok = Boolean(doneMap[`${acc.id}_${pl}`]);
+                return `<button type="button" class="plat-pill js-tog-plat ${ok ? "done" : ""}" data-plat="${pl}">${ok ? "✅" : "⬜"} ${platLabels[pl] || pl.toUpperCase()}</button>`;
+              }).join("")}
+            </div>
+
+            <button type="button" class="btn-dismiss-acc js-b-hide">🗑️ Ya creé la cuenta — Ocultar tarjeta</button>
+          </article>`;
+      }).join("") + (hiddenCount ? `<button type="button" class="btn-restore-acc" style="margin:0 auto 14px;" onclick="restoreHiddenBrands()">↩️ Mostrar datos y foto de marca (${hiddenCount})</button>` : "");
+    }
+
+    function bindOwnerBrandButtons() {
+      const bk = MANIFEST.brand_kit;
+      if (!bk || !Array.isArray(bk.accounts)) return;
+      const accById = new Map(bk.accounts.map(a => [a.id, a]));
+      document.querySelectorAll("article.acc-card[data-acc]").forEach(card => {
+        const a = accById.get(card.dataset.acc);
+        if (!a) return;
+        card.querySelectorAll(".js-tog-plat").forEach(btn => btn.addEventListener("click", () => toggleBrandDone(a.id, btn.dataset.plat)));
+        const bName = card.querySelector(".js-b-name");
+        const bHandle = card.querySelector(".js-b-handle");
+        const bBio = card.querySelector(".js-b-bio");
+        const bHide = card.querySelector(".js-b-hide");
+        if (bName) bName.addEventListener("click", () => copyText(a.display_name, bName));
+        if (bHandle) bHandle.addEventListener("click", () => copyText(a.handle.replace(/^@/, ""), bHandle));
+        if (bBio) bBio.addEventListener("click", () => copyText(a.bio, bBio));
+        if (bHide) bHide.addEventListener("click", () => hideBrandAcc(a.id));
+      });
+    }
+
+    function render() {
+      const allActive = getActiveVideos();
+      const log = getUploadLog();
+      const today = todayKey();
+
+      const normOwner = (v) => normalizeOwnerTab(v.owner_key || "fathi") || "fathi";
+      const fathiPend = allActive.filter(v => normOwner(v) === "fathi" && !log[v.id]);
+      const alvaroPend = allActive.filter(v => normOwner(v) === "alvaro" && !log[v.id]);
+      const youssefPend = allActive.filter(v => normOwner(v) === "youssef" && !log[v.id]);
+      const uploadedTodayItems = Object.values(log).filter(x => x.date === today);
+
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setText("cntFathi", fathiPend.length); setText("cntFathiTop", fathiPend.length);
+      setText("cntAlvaro", alvaroPend.length); setText("cntAlvaroTop", alvaroPend.length);
+      setText("cntYoussef", youssefPend.length); setText("cntYoussefTop", youssefPend.length);
+      setText("cntToday", uploadedTodayItems.length); setText("cntTodayTop", uploadedTodayItems.length);
+
+      if (!["fathi", "alvaro", "youssef", "today"].includes(ACTIVE_TAB)) ACTIVE_TAB = "fathi";
+      const tabs = [["fathi","Fathi"], ["alvaro","Alvaro"], ["youssef","Youssef"], ["today","Today"]];
+      tabs.forEach(([k, suf]) => {
+        const b1 = document.getElementById("tab" + suf);
+        const b2 = document.getElementById("top" + suf);
+        if (b1) b1.classList.toggle("active", ACTIVE_TAB === k);
+        if (b2) b2.classList.toggle("active", ACTIVE_TAB === k);
+      });
+
+      const engineBar = document.getElementById("engineBar");
+      const summaryCard = document.getElementById("summaryCard");
+      const sTitle = document.getElementById("summaryTitle");
+      const sMeta = document.getElementById("summaryMeta");
+      const sSub = document.getElementById("summarySub");
+      const sRules = document.getElementById("ownerRules");
+      const exportSlot = document.getElementById("todayExportSlot");
+      const listEl = document.getElementById("videoList");
+
+      summaryCard.style.display = "block";
+
+      if (isOwnerTab(ACTIVE_TAB)) {
+        const ownerPool = allActive.filter(v => normOwner(v) === ACTIVE_TAB && !log[v.id]);
+        const flowCnt = ownerPool.filter(v => (v.engine_key || "flow") === "flow").length;
+        const wanCnt = ownerPool.filter(v => (v.engine_key || "flow") === "wan").length;
+
+        engineBar.style.display = "flex";
+        if (ACTIVE_TAB === "fathi") {
+          const igCnt = ownerPool.filter(v => (v.channel_key || "ig_en") === "ig_en").length;
+          const ttCnt = ownerPool.filter(v => (v.channel_key || "ig_en") === "tiktok_es").length;
+          engineBar.innerHTML = [
+            `<button type="button" class="chip ${ACTIVE_ENGINE === "all" ? "active" : ""}" onclick="setEngine('all')">Todos (${ownerPool.length})</button>`,
+            `<button type="button" class="chip chip-ig ${ACTIVE_ENGINE === "ig_en" ? "active" : ""}" onclick="setEngine('ig_en')">📸 IG 🇺🇸 (${igCnt})</button>`,
+            `<button type="button" class="chip chip-tt ${ACTIVE_ENGINE === "tiktok_es" ? "active" : ""}" onclick="setEngine('tiktok_es')">🎵 TikTok 🇪🇸 (${ttCnt})</button>`,
+            `<button type="button" class="chip chip-flow ${ACTIVE_ENGINE === "flow" ? "active" : ""}" onclick="setEngine('flow')">🎬 Flow (${flowCnt})</button>`,
+            `<button type="button" class="chip chip-wan ${ACTIVE_ENGINE === "wan" ? "active" : ""}" onclick="setEngine('wan')">⚡ Wan (${wanCnt})</button>`
+          ].join("");
+        } else {
+          engineBar.innerHTML = [
+            `<button type="button" class="chip ${ACTIVE_ENGINE === "all" ? "active" : ""}" onclick="setEngine('all')">Todos (${ownerPool.length})</button>`,
+            `<button type="button" class="chip chip-flow ${ACTIVE_ENGINE === "flow" ? "active" : ""}" onclick="setEngine('flow')">🎬 Flow (${flowCnt})</button>`,
+            `<button type="button" class="chip chip-wan ${ACTIVE_ENGINE === "wan" ? "active" : ""}" onclick="setEngine('wan')">⚡ Wan (${wanCnt})</button>`
+          ].join("");
+        }
+
+        const pending = ACTIVE_ENGINE === "all"
+          ? ownerPool
+          : (ACTIVE_ENGINE === "ig_en" || ACTIVE_ENGINE === "tiktok_es")
+            ? ownerPool.filter(v => (v.channel_key || "ig_en") === ACTIVE_ENGINE)
+            : ownerPool.filter(v => (v.engine_key || "flow") === ACTIVE_ENGINE);
+
+        const meta = OWNER_META[ACTIVE_TAB];
+        sTitle.textContent = `${meta.title} · ${pending.length}`;
+        sMeta.textContent = MANIFEST.updated_at ? `Act: ${MANIFEST.updated_at.slice(5, 16)}` : "";
+        sSub.textContent = meta.sub;
+        sRules.innerHTML = meta.pills.map(p => `<span class="rule-pill ${p.cls}">${escapeHtml(p.text)}</span>`).join("");
+        exportSlot.innerHTML = renderOwnerBrandSlot(ACTIVE_TAB);
+        bindOwnerBrandButtons();
+
+        if (!pending.length) {
+          listEl.innerHTML = `<div class="empty-state">🎉 No quedan vídeos pendientes aquí${ACTIVE_ENGINE !== "all" ? " en este motor" : ""}.<br>En cuanto generemos la siguiente tanda aparecerán aquí listos en 1 toque.</div>`;
+          return;
+        }
+        listEl.innerHTML = pending.map(v => renderCard(v, null)).join("");
+        bindCardButtons(pending);
+      } else {
+        // Pestaña HOY
+        engineBar.style.display = "none";
+        sTitle.textContent = `Subidos HOY (${uploadedTodayItems.length})`;
+        sMeta.textContent = today;
+        sSub.textContent = "Vídeos ya descargados o marcados hoy en cualquiera de los 3 móviles.";
+        sRules.innerHTML = "";
+
+        if (uploadedTodayItems.length > 0) {
+          const dump = buildTodayTextDump(uploadedTodayItems);
+          exportSlot.innerHTML = `
+            <div class="today-export-box">
+              <div class="today-export-title">📋 Todos los textos subidos HOY (${uploadedTodayItems.length})</div>
+              <button type="button" class="btn btn-copy btn-full" id="btnCopyAllToday">📋 Copiar TODO el texto de HOY (${uploadedTodayItems.length})</button>
+              <textarea class="today-preview" readonly>${escapeHtml(dump)}</textarea>
+            </div>
+          `;
+          document.getElementById("btnCopyAllToday").addEventListener("click", (ev) => copyText(dump, ev.currentTarget));
+        } else {
+          exportSlot.innerHTML = `<div class="empty-state" style="margin-bottom:14px;">Todavía no hay vídeos marcados hoy.</div>`;
+        }
+        const uploadedTodayIds = new Set(uploadedTodayItems.map(x => x.id));
+        const uploadedVideos = allActive.filter(v => Boolean(log[v.id])).sort((a, b) => (uploadedTodayIds.has(b.id) ? 1 : 0) - (uploadedTodayIds.has(a.id) ? 1 : 0));
+        listEl.innerHTML = uploadedVideos.map(v => renderCard(v, log[v.id])).join("");
+        bindCardButtons(uploadedVideos);
+      }
+    }
+
+    function renderCard(v, logEntry) {
+      const left = daysLeft(v.expires_at);
+      const ttlText = left <= 1 ? "⏳ Hoy" : `⏳ ${left}d`;
+      const isDone = Boolean(logEntry);
+      const canNativeShare = Boolean(navigator.share);
+      const engKey = v.engine_key || "flow";
+      const engLabel = engKey === "wan" ? "⚡ Wan" : "🎬 Flow";
+      const ownKey = normalizeOwnerTab(v.owner_key || "fathi") || "fathi";
+      const chKey = v.channel_key || "";
+      const ownLabel = ownKey === "youssef"
+        ? "📱 Youssef · 🇪🇸"
+        : (ownKey === "alvaro"
+          ? "📱 Álvaro · 🇺🇸"
+          : (chKey === "tiktok_es" ? "📱 Fathi · 🎵 TikTok 🇪🇸" : "📱 Fathi · 📸 IG 🇺🇸"));
+      const ownCls = ownKey === "youssef" ? "own-youssef" : (ownKey === "alvaro" ? "own-alvaro" : "own-fathi");
+      const locCls = (ownKey === "youssef" || chKey === "tiktok_es") ? "spain" : "usa";
+      const platState = getVidPlats();
+
+      let platBarHtml = "";
+      if (ownKey === "youssef") {
+        const p4 = [["IG","📸 IG"], ["TikTok","🎵 TikTok"], ["FB","📘 FB"], ["YT","▶️ YT"]];
+        platBarHtml = `
+          <div class="field-label">🇪🇸 Subir en las 4 redes en ESPAÑOL (📶 datos)</div>
+          <div class="vid-plat-grid">
+            ${p4.map(([pk, pl]) => {
+              const ok = Boolean(platState[`${v.id}_${pk}`]);
+              return `<button type="button" class="vid-plat-btn js-vplat ${ok ? "done" : ""}" data-vplat="${pk}">${ok ? "✅" : ""} ${pl}</button>`;
+            }).join("")}
+          </div>
+        `;
+      } else if (ownKey === "alvaro") {
+        const p4 = [["IG","📸 IG"], ["TikTok","🎵 TikTok"], ["YT","▶️ YT"], ["FB","📘 FB"]];
+        platBarHtml = `
+          <div class="field-label" style="color:#fbcfe8;">🇺🇸 TODO INGLÉS · KobiBaby (💡 Fija GIF rojo LINK IN BIO al despegar)</div>
+          <div class="vid-plat-grid">
+            ${p4.map(([pk, pl]) => {
+              const ok = Boolean(platState[`${v.id}_${pk}`]);
+              return `<button type="button" class="vid-plat-btn js-vplat ${ok ? "done" : ""}" data-vplat="${pk}">${ok ? "✅" : ""} ${pl}</button>`;
+            }).join("")}
+          </div>
+        `;
+      } else if (ownKey === "fathi") {
+        platBarHtml = chKey === "tiktok_es"
+          ? `<div class="field-label" style="color:#fde68a;">🎵 SOLO TikTok · 🇪🇸 ESPAÑOL</div>`
+          : `<div class="field-label" style="color:#bfdbfe;">📸 Instagram · 🇺🇸 INGLÉS (FB/YT también inglés si subes)</div>`;
+      }
+
+      return `
+        <article class="card ${isDone ? "uploaded" : ""}" data-vid="${escapeHtml(v.id)}">
+          <div class="card-head">
+            <div class="badges">
+              <span class="badge ${ownCls}">${ownLabel}</span>
+              <span class="badge ${engKey === "wan" ? "eng-wan" : "eng-flow"}">${engLabel}</span>
+              <span class="badge ${locCls}">📍 ${escapeHtml(v.location || (ownKey === "youssef" ? "Spain" : "United States"))}</span>
+              ${v.post_slot ? `<span class="badge">⏰ ${escapeHtml(v.post_slot)}</span>` : ""}
+              <span class="badge ttl">${ttlText}</span>
+              ${isDone ? `<span class="badge ok">✅ Subido</span>` : ""}
+            </div>
+            <span style="font-size:12px; color:#94a3b8; font-weight:700;">${escapeHtml(v.size_mb)} MB</span>
+          </div>
+
+          <div class="card-title">${escapeHtml(v.title)}</div>
+
+          <div class="video-box">
+            <video controls playsinline preload="metadata" src="${escapeHtml(bustUrl(v.video_url))}#t=0.3"></video>
+          </div>
+
+          ${platBarHtml}
+
+          <div class="field-label">Caption + Hashtags (1 toque)</div>
+          <div class="text-box">${escapeHtml(v.caption)}</div>
+
+          ${v.pinned_comment ? `
+            <div class="field-label">1.º Comentario (pegar al subir)</div>
+            <div class="text-box comment-box">${escapeHtml(v.pinned_comment)}</div>
+          ` : ""}
+
+          <div class="btn-grid">
+            <a class="btn btn-dl js-dl" href="${escapeHtml(bustUrl(v.video_url))}&dl=1" download="${escapeHtml(v.filename)}">⬇️ Descargar MP4</a>
+            <button type="button" class="btn btn-copy js-copy-cap">📋 Copiar Texto</button>
+            ${v.pinned_comment ? `<button type="button" class="btn btn-comment js-copy-cmt ${canNativeShare ? "" : "btn-full"}">💬 Copiar Comentario</button>` : ""}
+            ${canNativeShare ? `<button type="button" class="btn btn-share js-share ${v.pinned_comment ? "" : "btn-full"}">📤 Compartir a App</button>` : ""}
+            <button type="button" class="btn btn-mark btn-full js-toggle ${isDone ? "is-done" : ""}">
+              ${isDone ? "↩️ Quitar de Subidos HOY" : "✅ Ya lo subí hoy"}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindCardButtons(list) {
+      const byId = new Map(list.map(v => [v.id, v]));
+      document.querySelectorAll("article.card").forEach(card => {
+        const v = byId.get(card.dataset.vid);
+        if (!v) return;
+        const dlBtn = card.querySelector(".js-dl");
+        const capBtn = card.querySelector(".js-copy-cap");
+        const cmtBtn = card.querySelector(".js-copy-cmt");
+        const shBtn = card.querySelector(".js-share");
+        const tgBtn = card.querySelector(".js-toggle");
+
+        if (dlBtn) dlBtn.addEventListener("click", () => onNativeDownloadClick(v, dlBtn));
+        if (capBtn) capBtn.addEventListener("click", () => copyText(v.caption, capBtn));
+        if (cmtBtn) cmtBtn.addEventListener("click", () => copyText(v.pinned_comment, cmtBtn));
+        if (shBtn) shBtn.addEventListener("click", () => shareVideo(v, shBtn));
+        if (tgBtn) tgBtn.addEventListener("click", () => toggleUploadedToday(v));
+        card.querySelectorAll(".js-vplat").forEach(b => {
+          b.addEventListener("click", () => toggleVidPlat(v.id, b.dataset.vplat));
+        });
+      });
+    }
+
+    let LAST_MANIFEST_SIG = "";
+
+    async function loadManifest(manual = false) {
+      try {
+        const url = "manifest.json?nocache=" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        const r = await fetch(url, { cache: "no-store" });
+        if (!r.ok) throw new Error("Manifest HTTP " + r.status);
+        const data = await r.json();
+        MANIFEST = data;
+        await syncCloud(manual);
+        const sig = JSON.stringify([data.build_ts || "", data.updated_at || "", (data.videos || []).map(x => x.id), Object.keys(REMOTE_DELETED).sort()]);
+        if (manual || sig !== LAST_MANIFEST_SIG) {
+          LAST_MANIFEST_SIG = sig;
+          render();
+          if (manual) showToast("🔄 Sincronizado en los 3 móviles");
+        }
+      } catch (e) {
+        await syncCloud(false);
+        if (manual) showToast("⚠️ Sin conexión, reintentando...");
+      }
+    }
+
+    async function forceRefreshPortal() {
+      try {
+        if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+        if ("serviceWorker" in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); }
+      } catch (e) {}
+      await loadManifest(true);
+    }
+
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) loadManifest(false); });
+    window.addEventListener("pageshow", () => loadManifest(false));
+    window.addEventListener("focus", () => loadManifest(false));
+    window.addEventListener("online", () => loadManifest(false));
+    setInterval(() => { if (!document.hidden) syncCloud(false); }, 5000);
+    setInterval(() => { if (!document.hidden) loadManifest(false); }, 30000);
+    loadManifest(false);
+  </script>
+</body>
+</html>
