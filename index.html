@@ -1,0 +1,2463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e14" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0a0e14" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Portal Móvil" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/jpeg" href="brand/profile_pawly.jpg" />
+  <title>Portal Móvil · 5 Canales (IG & FB)</title>
+  <style>
+    :root {
+      --bg: #0a0e14;
+      --surface: #121822;
+      --surface-2: #182130;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6fb;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --green-ink: #042410;
+      --blue: #3b82f6;
+      --indigo: #6366f1;
+      --amber: #f59e0b;
+      --pink: #ec4899;
+      --rose: #f43f5e;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior: none;
+      background: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+      overscroll-behavior: none;
+    }
+
+    input, textarea, select { font-size: 16px; }
+
+    button, a, [role="button"], .chip, .tab-btn, .top-tab {
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(10, 14, 20, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 12px 10px;
+    }
+
+    .header-inner {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    .cloud-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cloud-pill.syncing {
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+    .cloud-pill.warn {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .top-switch {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      margin-bottom: 9px;
+    }
+
+    .top-tab {
+      border: 0;
+      border-radius: 10px;
+      padding: 7px 2px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.15;
+      transition: background 140ms ease, color 140ms ease, transform 100ms var(--ease);
+    }
+    .top-tab:active { transform: scale(0.96); }
+    .top-tab .t-cnt {
+      font-size: 10px;
+      opacity: 0.85;
+      font-weight: 800;
+    }
+    .top-tab.active.c1-top { background: linear-gradient(135deg, #d95d2b 0%, #c2410c 100%); color: #fff; }
+    .top-tab.active.c2-top { background: linear-gradient(135deg, #5c7a67 0%, #3f5d4b 100%); color: #fff; }
+    .top-tab.active.c3-top { background: linear-gradient(135deg, #b5727b 0%, #96535d 100%); color: #fff; }
+    .top-tab.active.c4-top { background: linear-gradient(135deg, #3b6b50 0%, #264734 100%); color: #fff; }
+    .top-tab.active.c5-top { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: #fff; }
+    .top-tab.active.today-top { background: var(--green); color: var(--green-ink); }
+    .top-tab.active.setup-top { background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%); color: #fff; }
+
+    .chips-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      padding-bottom: 2px;
+    }
+    .chips-bar::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 100ms var(--ease), background 120ms ease, color 120ms ease;
+    }
+    .chip:active { transform: scale(0.96); }
+    .chip.active { background: #f8fafc; color: #0a0e14; border-color: #f8fafc; }
+    .chip.chip-flow.active { background: #38bdf8; color: #041e2e; border-color: #7dd3fc; }
+    .chip.chip-wan.active { background: #fbbf24; color: #1c1000; border-color: #fde68a; }
+    .chip.chip-ig.active { background: #ec4899; color: #fff; border-color: #f472b6; }
+    .chip.chip-tt.active { background: #f59e0b; color: #1c1000; border-color: #fcd34d; }
+
+    .fathi-subswitch {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 4px;
+      margin-bottom: 8px;
+    }
+    .fathi-subtab {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      line-height: 1.15;
+      transition: background 140ms ease, color 140ms ease, transform 100ms var(--ease);
+    }
+    .fathi-subtab:active { transform: scale(0.97); }
+    .fathi-subtab .fs-sub { font-size: 10.5px; font-weight: 700; opacity: 0.85; }
+    .fathi-subtab.active.fs-tt { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #1c1000; }
+    .fathi-subtab.active.fs-en { background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%); color: #fff; }
+    .fathi-subtab.active.fs-babies { background: linear-gradient(135deg, #ec4899 0%, #db2777 100%); color: #fff; }
+    .fathi-subtab.active.fs-pets { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; }
+
+    .main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 13px;
+    }
+
+    .summary-card {
+      background: linear-gradient(145deg, #151e2c 0%, #101620 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .summary-title { font-size: 16.5px; font-weight: 800; }
+    .summary-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .summary-sub { margin-top: 6px; font-size: 12.8px; color: #cbd5e1; line-height: 1.45; }
+
+    .owner-rules {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .rule-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e2e8f0;
+    }
+    .rule-pill.data { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.38); color: #86efac; }
+    .rule-pill.es { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.42); color: #fde68a; }
+    .rule-pill.us { background: rgba(59,130,246,0.16); border-color: rgba(59,130,246,0.42); color: #93c5fd; }
+    .rule-pill.ig { background: rgba(236,72,153,0.16); border-color: rgba(236,72,153,0.42); color: #fbcfe8; }
+
+    .today-export-box {
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.14), rgba(99, 102, 241, 0.08));
+      border: 1px solid rgba(99, 102, 241, 0.38);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      margin-bottom: 16px;
+    }
+    .today-export-title { font-size: 14px; font-weight: 800; margin-bottom: 8px; color: #e0e7ff; display: flex; align-items: center; justify-content: space-between; }
+    .today-preview {
+      width: 100%;
+      min-height: 110px;
+      max-height: 240px;
+      background: rgba(10, 14, 20, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      margin: 10px 0 0;
+      resize: vertical;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .today-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .today-kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 11px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      transition: border-color 160ms var(--ease), background 160ms var(--ease);
+    }
+    .today-kpi.active {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.16);
+    }
+    .today-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .today-kpi-name { font-size: 12px; font-weight: 800; color: #f8fafc; }
+    .today-kpi-cnt {
+      font-size: 12px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+    .today-kpi-cnt.zero {
+      background: rgba(148, 163, 184, 0.12);
+      color: #94a3b8;
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+    .today-kpi-sub { font-size: 11px; color: var(--muted); line-height: 1.3; }
+    .today-filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .today-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .today-group-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .today-group-title { font-size: 14px; font-weight: 900; color: #f8fafc; }
+    .today-group-meta { font-size: 11px; font-weight: 700; color: #93c5fd; }
+    .today-item {
+      background: rgba(10, 14, 20, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
+    }
+    .today-item:last-child { margin-bottom: 0; }
+    .today-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .today-time-pill {
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22);
+      color: #bfdbfe;
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      font-variant-numeric: tabular-nums;
+    }
+    .today-item-badges { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+    .today-mini-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+    .today-item-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+    .today-item-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .today-item-details {
+      margin-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.18);
+      padding-top: 7px;
+    }
+    .today-item-details summary {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #93c5fd;
+      cursor: pointer;
+      list-style: none;
+    }
+    .today-item-text {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      line-height: 1.4;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 16px;
+      transition: opacity 260ms var(--ease), transform 260ms var(--ease);
+    }
+    .card.auto-hiding { opacity: 0; transform: scale(0.96); pointer-events: none; }
+    .card.uploaded { border-color: rgba(34, 197, 94, 0.35); background: #101919; }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+    }
+    .badge.usa { background: rgba(59, 130, 246, 0.16); border-color: rgba(59, 130, 246, 0.4); color: #93c5fd; }
+    .badge.spain { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #fde68a; }
+    .badge.ttl { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.3); color: #fcd34d; }
+    .badge.ok { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.4); color: #86efac; }
+    .badge.eng-wan { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+    .badge.eng-flow { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+    .badge.own-c1 { background: rgba(217, 93, 43, 0.20); border-color: rgba(217, 93, 43, 0.50); color: #fdba74; }
+    .badge.own-c2 { background: rgba(92, 122, 103, 0.22); border-color: rgba(134, 179, 150, 0.45); color: #bbf7d0; }
+    .badge.own-c3 { background: rgba(181, 114, 123, 0.22); border-color: rgba(224, 155, 165, 0.45); color: #fbcfe8; }
+    .badge.own-c4 { background: rgba(59, 107, 80, 0.22); border-color: rgba(110, 231, 183, 0.40); color: #a7f3d0; }
+    .badge.own-c5 { background: rgba(249, 115, 22, 0.20); border-color: rgba(251, 146, 60, 0.50); color: #fed7aa; }
+
+    .card-title { font-size: 15px; font-weight: 800; line-height: 1.35; margin-bottom: 10px; color: #ffffff; }
+
+    .video-box {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: center;
+      max-height: 390px;
+    }
+    video { width: 100%; max-height: 390px; object-fit: contain; background: #000; }
+
+    .field-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .text-box {
+      background: #0b1017;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #f1f5f9;
+      margin-bottom: 10px;
+      word-break: break-word;
+      white-space: pre-line;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .text-box.comment-box { border-color: rgba(245, 158, 11, 0.28); background: rgba(245, 158, 11, 0.06); color: #fef3c7; }
+
+    .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 6px; }
+    .btn {
+      min-height: 48px;
+      border: 0;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      color: #fff;
+      text-decoration: none;
+      transition: transform 100ms var(--ease), opacity 120ms ease;
+    }
+    .btn:active { transform: scale(0.97); opacity: 0.92; }
+    .btn-full { grid-column: 1 / -1; }
+    .btn-dl { background: var(--green); color: var(--green-ink); }
+    .btn-copy { background: var(--blue); }
+    .btn-comment { background: #d97706; color: #fff; }
+    .btn-share { background: var(--indigo); }
+    .btn-copied { background: #0d9488 !important; color: #fff !important; }
+    .btn-mark {
+      background: var(--surface-2);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      min-height: 44px;
+      font-size: 13px;
+    }
+    .btn-mark.is-done { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.4); color: #86efac; }
+
+    .vid-plat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    .vid-plat-btn {
+      padding: 7px 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .vid-plat-btn.done {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #86efac;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 18px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(12, 17, 25, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 7px 10px calc(9px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .tab-btn {
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 2px;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+    .tab-btn:active { transform: scale(0.96); }
+    .tab-btn.active.channels-tab { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); border-color: #fb923c; color: #fff; }
+    .tab-btn.active.today-tab { background: var(--green); border-color: #4ade80; color: var(--green-ink); }
+    .tab-btn.active.setup-tab { background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%); border-color: #818cf8; color: #fff; }
+
+    .setup-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 14px;
+      margin-bottom: 12px;
+    }
+    .setup-card-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #f8fafc;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .setup-card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+    .setup-app-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      margin-bottom: 9px;
+    }
+    .setup-app-row:last-child { margin-bottom: 0; }
+    .setup-app-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .setup-app-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .setup-app-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .setup-links-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+    }
+    .setup-link-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .setup-link-main.outlook-btn {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+    }
+    .setup-link-alt {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .setup-check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.4;
+    }
+    .setup-check-list li {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+
+    .brand-hero {
+      background: linear-gradient(155deg, #162033 0%, #101622 100%);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 20px;
+      padding: 18px 16px 16px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .brand-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .brand-name-big { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .brand-sub { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+    .acc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .acc-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .acc-avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex: 0 0 82px;
+      border: 2.5px solid rgba(255,255,255,0.25);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.42);
+      background: #1e293b;
+    }
+    .acc-meta { min-width: 0; flex: 1; }
+    .acc-top-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .acc-title { font-size: 18px; font-weight: 900; color: #f8fafc; line-height: 1.2; }
+    .acc-handle-sub { font-size: 13.5px; font-weight: 700; color: #93c5fd; margin-top: 2px; }
+
+    .mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+    }
+    .mini-left { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .mini-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .mini-val { font-size: 14px; font-weight: 800; color: #f8fafc; word-break: break-word; }
+    .mini-note { font-size: 11.5px; color: #94a3b8; margin: -2px 2px 10px; line-height: 1.4; }
+
+    .bio-clean {
+      background: rgba(10, 14, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #f1f5f9;
+      white-space: pre-line;
+      margin: 6px 0 12px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .btn-mini {
+      flex: 0 0 auto;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(59,130,246,0.18);
+      color: #bfdbfe;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-mini.btn-copied { background: var(--green); color: var(--green-ink); border-color: var(--green); }
+
+    .plat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .plat-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .plat-pill.done { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.55); color: #86efac; }
+
+    .btn-dismiss-acc {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-restore-acc {
+      display: block;
+      margin: 14px auto 4px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .view-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .view-btn {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 10px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+    .view-btn.active {
+      background: #f8fafc;
+      color: #0a0e14;
+      border-color: #f8fafc;
+    }
+    .kit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .kit-hl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .kit-hl-card {
+      background: rgba(10, 14, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 15px;
+      padding: 12px;
+    }
+    .kit-hl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .kit-hl-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .kit-hl-top img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      flex: 0 0 48px;
+    }
+    .kit-hl-name { font-size: 14px; font-weight: 900; color: #f8fafc; }
+    .kit-hl-sub { font-size: 11px; color: var(--muted); font-weight: 700; margin-top: 1px; }
+    .kit-hl-stories {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .kit-story-card {
+      background: rgba(18, 24, 34, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .kit-story-thumb {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 9px;
+      object-fit: cover;
+      cursor: pointer;
+      display: block;
+      background: #0a0e14;
+    }
+    .kit-story-dl {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border-radius: 9px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.42);
+      color: #86efac;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+    }
+    .alt-user-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: -1px 0 10px;
+    }
+    .alt-user-lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .alt-user-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .alt-user-chip.btn-copied { background: var(--green); color: var(--green-ink); border-color: var(--green); }
+    .story-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(5, 8, 13, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 18px;
+    }
+    .story-modal.open { display: flex; }
+    .story-modal img {
+      max-height: 76dvh;
+      max-width: 92vw;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    }
+    .story-modal-bar {
+      display: flex;
+      gap: 10px;
+      width: min(360px, 92vw);
+    }
+    .kit-sec-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #f8fafc;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kit-sec-sub { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .kit-bio-box {
+      background: rgba(10, 14, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .kit-bio-box:last-child { margin-bottom: 0; }
+    .kit-bio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .kit-bio-plat { font-size: 13px; font-weight: 800; color: #f8fafc; }
+    .kit-bio-lim { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+    .kit-bio-txt {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      white-space: pre-line;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .kit-reply-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(10, 14, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+    .kit-reply-row:last-child { margin-bottom: 0; }
+    .kit-reply-num {
+      font-size: 11px;
+      font-weight: 900;
+      color: #93c5fd;
+      flex: 0 0 auto;
+    }
+    .kit-reply-txt {
+      font-size: 13px;
+      color: #f1f5f9;
+      flex: 1 1 auto;
+      line-height: 1.35;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(16px);
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms var(--ease);
+      z-index: 60;
+      white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="top-row">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>Portal Móvil</span>
+        </div>
+        <button type="button" class="cloud-pill" id="cloudBadge" onclick="forceRefreshPortal()">🔄 Actualizar</button>
+      </div>
+      <div class="top-switch">
+        <button type="button" class="top-tab c1-top" id="topC1" onclick="setTab('c1')"><span>🐾 C1</span><span class="t-cnt" id="cntC1Top">0</span></button>
+        <button type="button" class="top-tab c2-top" id="topC2" onclick="setTab('c2')"><span>🧸 C2</span><span class="t-cnt" id="cntC2Top">0</span></button>
+        <button type="button" class="top-tab c3-top" id="topC3" onclick="setTab('c3')"><span>✨ C3</span><span class="t-cnt" id="cntC3Top">0</span></button>
+        <button type="button" class="top-tab c4-top" id="topC4" onclick="setTab('c4')"><span>🏠 C4</span><span class="t-cnt" id="cntC4Top">0</span></button>
+        <button type="button" class="top-tab c5-top" id="topC5" onclick="setTab('c5')"><span>🏀 C5</span><span class="t-cnt" id="cntC5Top">0</span></button>
+      </div>
+      <div class="view-switch" id="viewSwitch">
+        <button type="button" class="view-btn active" id="btnViewVideos" onclick="setView('videos')">🎬 Vídeos (<span id="cntViewVideos">0</span>)</button>
+        <button type="button" class="view-btn" id="btnViewKit" onclick="setView('kit')">🎨 Marca & Bios</button>
+      </div>
+      <div class="chips-bar" id="engineBar"></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="summary-card" id="summaryCard">
+      <div class="summary-top">
+        <div class="summary-title" id="summaryTitle">Cargando vídeos...</div>
+        <div class="summary-meta" id="summaryMeta"></div>
+      </div>
+      <div class="summary-sub" id="summarySub"></div>
+      <div class="owner-rules" id="ownerRules"></div>
+    </div>
+
+    <div id="todayExportSlot"></div>
+    <div id="videoList"></div>
+  </main>
+
+  <nav class="bottom-nav">
+    <div class="bottom-inner">
+      <button type="button" class="tab-btn channels-tab" id="tabChannels" onclick="setTab(LAST_CHANNEL_TAB || 'c1')"><span>🎬 Canales</span><span id="cntAllChannels">0</span></button>
+      <button type="button" class="tab-btn today-tab" id="tabToday" onclick="setTab('today')"><span>✅ Hoy</span><span id="cntToday">0</span></button>
+      <button type="button" class="tab-btn setup-tab" id="tabSetup" onclick="setTab('setup')"><span>⚙️ Guía</span><span>POCO X8</span></button>
+    </div>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+  <div class="story-modal" id="storyModal" onclick="if(event.target===this) closeStoryModal()">
+    <img id="storyModalImg" src="" alt="Historia 9:16" />
+    <div class="story-modal-bar">
+      <a class="btn btn-dl" style="flex:1;" id="storyModalDl" href="" download="">⬇️ Descargar Historia</a>
+      <button type="button" class="btn btn-mark" onclick="closeStoryModal()">✕ Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const LOG_KEY = "portal_movil_uploaded_v2";
+    const RESTORED_KEY = "portal_movil_restored_v1";
+    const PENDING_OPS_KEY = "portal_movil_pending_ops_v1";
+    const SYNC_URL_FALLBACK = "https://textdb.dev/api/data/pm_sync_4346cfaaf9bc9001b06528bb9481c77f";
+    const BRAND_DONE_KEY = "portal_movil_brand_done_v2";
+    const BRAND_HIDDEN_KEY = "portal_movil_brand_hidden_v3";
+    const LAST_TAB_KEY = "portal_movil_last_tab_v1";
+    const FATHI_CH_KEY = "portal_movil_fathi_ch_v1";
+    const ALVARO_CH_KEY = "portal_movil_alvaro_ch_v1";
+    const VID_PLAT_KEY = "portal_movil_vid_plats_v1";
+
+    let MANIFEST = { videos: [] };
+
+    function normalizeOwnerTab(val) {
+      const s = String(val || "").toLowerCase().replace(/^#/, "");
+      if (s === "hoy" || s === "today") return "today";
+      if (s === "setup" || s === "apps" || s === "guia" || s === "poco") return "setup";
+      if (s === "c1" || s === "canal1" || s === "pawly" || s === "mascotas" || s === "quackhop" || s === "patito") return "c1";
+      if (s === "c2" || s === "canal2" || s === "cubbyco" || s === "ninos" || s === "bebes") return "c2";
+      if (s === "c3" || s === "canal3" || s === "luneva" || s === "belleza" || s === "beauty") return "c3";
+      if (s === "c4" || s === "canal4" || s === "nookly" || s === "hogar" || s === "cocina") return "c4";
+      if (s === "c5" || s === "canal5" || s === "movly" || s === "rimly" || s === "hoop" || s === "canasta") return "c5";
+      if (s) return "c1";
+      return "";
+    }
+
+    let LAST_CHANNEL_TAB = "c1";
+
+    function initialTab() {
+      const fromHash = normalizeOwnerTab(location.hash);
+      if (fromHash) return fromHash;
+      try {
+        const fromSaved = normalizeOwnerTab(localStorage.getItem(LAST_TAB_KEY));
+        if (fromSaved) return fromSaved;
+      } catch (e) {}
+      return "c1";
+    }
+
+    let ACTIVE_TAB = initialTab();
+    let ACTIVE_VIEW = "videos"; // videos | kit
+    let ACTIVE_ENGINE = "all"; // all | flow | wan
+
+    function getBrandDone() { try { return JSON.parse(localStorage.getItem(BRAND_DONE_KEY) || "{}"); } catch (e) { return {}; } }
+    function getBrandHidden() { try { return JSON.parse(localStorage.getItem(BRAND_HIDDEN_KEY) || "{}"); } catch (e) { return {}; } }
+    function getVidPlats() { try { return JSON.parse(localStorage.getItem(VID_PLAT_KEY) || "{}"); } catch (e) { return {}; } }
+
+    function toggleVidPlat(vid, plat) {
+      const st = getVidPlats();
+      const k = `${vid}_${plat}`;
+      st[k] = !st[k];
+      localStorage.setItem(VID_PLAT_KEY, JSON.stringify(st));
+      showToast(st[k] ? `✅ ${plat} marcado` : `↩️ ${plat} desmarcado`);
+      render();
+    }
+
+    function hideBrandAcc(accId) {
+      const h = getBrandHidden();
+      h[accId] = true;
+      localStorage.setItem(BRAND_HIDDEN_KEY, JSON.stringify(h));
+      showToast("🧹 Perfil ocultado");
+      render();
+    }
+
+    function restoreHiddenBrands() {
+      localStorage.removeItem(BRAND_HIDDEN_KEY);
+      showToast("↩️ Perfil restaurado");
+      render();
+    }
+
+    function toggleBrandDone(accId, platform) {
+      const st = getBrandDone();
+      const key = `${accId}_${platform}`;
+      st[key] = !st[key];
+      localStorage.setItem(BRAND_DONE_KEY, JSON.stringify(st));
+      showToast(st[key] ? `✅ ${platform.toUpperCase()} creada` : `↩️ ${platform.toUpperCase()} desmarcada`);
+      render();
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getUploadLog() { try { return JSON.parse(localStorage.getItem(LOG_KEY) || "{}"); } catch (e) { return {}; } }
+    function saveUploadLog(obj) { localStorage.setItem(LOG_KEY, JSON.stringify(obj)); }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function daysLeft(expiresIso) {
+      if (!expiresIso) return 7;
+      return Math.ceil((new Date(expiresIso).getTime() - Date.now()) / 86400000);
+    }
+
+    function getActiveVideos() {
+      const now = Date.now();
+      return (MANIFEST.videos || []).filter(v => !v.expires_at || new Date(v.expires_at).getTime() > now);
+    }
+
+    function copyText(text, btn) {
+      const onDone = () => {
+        showToast("✓ Copiado al portapapeles");
+        if (btn) {
+          const orig = btn.innerHTML;
+          btn.classList.add("btn-copied");
+          btn.innerHTML = "✓ ¡Copiado!";
+          setTimeout(() => { btn.classList.remove("btn-copied"); btn.innerHTML = orig; }, 1500);
+        }
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    const SHARED_FILE_CACHE = new Map();
+    let REMOTE_DELETED = {};
+    let REMOTE_RESTORED = {};
+    let CLOUD_SYNCED_ONCE = false;
+    let SYNC_IN_FLIGHT = false;
+    let SYNC_NEEDED_AGAIN = false;
+    let SYNC_FAIL_COUNT = 0;
+    let SYNC_RETRY_TIMER = null;
+
+    function getSyncUrl() {
+      return (MANIFEST && MANIFEST.sync_url) || SYNC_URL_FALLBACK || "";
+    }
+    function getPendingOps() {
+      try { return JSON.parse(localStorage.getItem(PENDING_OPS_KEY) || "{}"); } catch (e) { return {}; }
+    }
+    function savePendingOps(ops) {
+      try { localStorage.setItem(PENDING_OPS_KEY, JSON.stringify(ops)); } catch (e) {}
+    }
+    function getRestoredMap() {
+      try { return JSON.parse(localStorage.getItem(RESTORED_KEY) || "{}"); } catch (e) { return {}; }
+    }
+    function saveRestoredMap(obj) {
+      try { localStorage.setItem(RESTORED_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    function setCloudBadge(mode, label, tip = "") {
+      const b = document.getElementById("cloudBadge");
+      if (!b) return;
+      b.classList.remove("syncing", "warn");
+      if (mode === "syncing") b.classList.add("syncing");
+      if (mode === "warn") b.classList.add("warn");
+      b.textContent = label;
+      b.title = tip || "";
+    }
+
+    function dateKeyDaysAgo(daysAgo) {
+      const d = new Date(Date.now() - daysAgo * 86400000);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    async function fetchSyncWithTimeout(url, opts = {}, timeoutMs = 12000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...opts, signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function compactCloudState(delMap, resMap) {
+      const activeIds = new Set(((MANIFEST && MANIFEST.videos) || []).map(v => v.id));
+      const fullCutoff = dateKeyDaysAgo(1);
+      const pruneCutoff = dateKeyDaysAgo(14);
+      const pruneTsMs = Date.now() - 14 * 86400000;
+      const outDel = {};
+      const outRes = {};
+
+      for (const [vid, rawInfo] of Object.entries(delMap || {})) {
+        const info = (rawInfo && typeof rawInfo === "object") ? rawInfo : { id: vid, ts: 1 };
+        const tsVal = Number(info.ts || 0);
+        let dateStr = String(info.date || "").trim();
+        if (!dateStr && tsVal > 1e11) {
+          const dd = new Date(tsVal);
+          dateStr = `${dd.getFullYear()}-${String(dd.getMonth() + 1).padStart(2, "0")}-${String(dd.getDate()).padStart(2, "0")}`;
+        }
+        const isRecentFull = Boolean(dateStr && dateStr >= fullCutoff);
+        const isTooOld = !activeIds.has(vid) && (
+          (dateStr && dateStr < pruneCutoff) ||
+          (tsVal > 1e11 && tsVal < pruneTsMs)
+        );
+        if (isTooOld) continue;
+
+        if (isRecentFull) {
+          outDel[vid] = info;
+        } else {
+          const compactItem = { id: info.id || vid, ts: tsVal || 1 };
+          if (info.date) compactItem.date = info.date;
+          if (info.time) compactItem.time = info.time;
+          if (info.owner_key) compactItem.owner_key = info.owner_key;
+          if (info.channel_key) compactItem.channel_key = info.channel_key;
+          if (info.title) compactItem.title = String(info.title).slice(0, 120);
+          outDel[vid] = compactItem;
+        }
+      }
+
+      for (const [vid, rawTs] of Object.entries(resMap || {})) {
+        const tsVal = Number(rawTs || 0);
+        if (activeIds.has(vid) || outDel[vid] || tsVal >= pruneTsMs) {
+          outRes[vid] = tsVal;
+        }
+      }
+      return { deleted: outDel, restored: outRes };
+    }
+
+    function crdtMerge(cloudDel, cloudRes, pendingOps) {
+      const delOut = {};
+      const resOut = {};
+      const allIds = new Set([
+        ...Object.keys(cloudDel || {}),
+        ...Object.keys(cloudRes || {}),
+        ...Object.keys(pendingOps || {})
+      ]);
+      for (const vid of allIds) {
+        const cDel = (cloudDel && cloudDel[vid]) || null;
+        const cDelTs = cDel ? Number(cDel.ts || 1) : 0;
+        const cResTs = Number((cloudRes && cloudRes[vid]) || 0);
+        const op = (pendingOps && pendingOps[vid]) || null;
+        const pDelTs = (op && op.op === "del") ? Number(op.ts || Date.now()) : 0;
+        const pResTs = (op && op.op === "res") ? Number(op.ts || Date.now()) : 0;
+
+        const bestDelTs = Math.max(cDelTs, pDelTs);
+        const bestResTs = Math.max(cResTs, pResTs);
+        if (bestResTs > 0) resOut[vid] = bestResTs;
+        if (bestDelTs > bestResTs) {
+          const chosen = (pDelTs >= cDelTs && op && op.entry) ? { ...op.entry, ts: bestDelTs } : { ...(cDel || { id: vid }), ts: bestDelTs };
+          delOut[vid] = chosen;
+        }
+      }
+      return { deleted: delOut, restored: resOut };
+    }
+
+    function syncSigOf(delMap, resMap) {
+      const dKeys = Object.keys(delMap || {}).sort();
+      const rKeys = Object.keys(resMap || {}).sort().map(k => k + ":" + resMap[k]);
+      return JSON.stringify([dKeys, rKeys]);
+    }
+
+    async function syncCloud(manual = false) {
+      const u = getSyncUrl();
+      if (!u) return false;
+      if (SYNC_IN_FLIGHT) {
+        SYNC_NEEDED_AGAIN = true;
+        return false;
+      }
+      if (SYNC_RETRY_TIMER) {
+        clearTimeout(SYNC_RETRY_TIMER);
+        SYNC_RETRY_TIMER = null;
+      }
+      SYNC_IN_FLIGHT = true;
+      let syncSucceeded = false;
+      if (manual || Object.keys(getPendingOps()).length > 0) {
+        setCloudBadge("syncing", "🔄 Sincronizando...");
+      }
+      try {
+        const prevLogSig = syncSigOf(getUploadLog(), getRestoredMap());
+        const r = await fetchSyncWithTimeout(
+          u + "?nocache=" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          { cache: "no-store" },
+          12000
+        );
+        if (!r.ok) throw new Error("GET " + r.status);
+        const txt = (await r.text()).trim();
+        let cloudDel = {};
+        let cloudRes = {};
+        if (txt) {
+          const parsed = JSON.parse(txt);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.deleted && typeof parsed.deleted === "object") cloudDel = parsed.deleted;
+            if (parsed.restored && typeof parsed.restored === "object") cloudRes = parsed.restored;
+          }
+        }
+
+        const pendingSnapshot = getPendingOps();
+        const merged = crdtMerge(cloudDel, cloudRes, pendingSnapshot);
+        const cloudNorm = crdtMerge(cloudDel, cloudRes, {});
+        const compacted = compactCloudState(merged.deleted, merged.restored);
+        const payloadBody = JSON.stringify({
+          deleted: compacted.deleted,
+          restored: compacted.restored,
+          updated_at: new Date().toISOString()
+        });
+        const needCompact = (txt.length > 35000 && payloadBody.length < txt.length - 4000);
+        const needPost = needCompact || (
+          (Object.keys(pendingSnapshot).length > 0) &&
+          (syncSigOf(merged.deleted, merged.restored) !== syncSigOf(cloudNorm.deleted, cloudNorm.restored))
+        );
+
+        let syncedState = merged;
+        if (needPost) {
+          const pr = await fetchSyncWithTimeout(u, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain" },
+            body: payloadBody
+          }, 12000);
+          if (!pr.ok) throw new Error("POST " + pr.status);
+          syncedState = compacted;
+          // Clear ONLY ops that were already included in pendingSnapshot (preserve any newer click during await)
+          const curOps = getPendingOps();
+          for (const [k, snapOp] of Object.entries(pendingSnapshot)) {
+            if (curOps[k] && Number(curOps[k].ts || 0) <= Number(snapOp.ts || 0)) {
+              delete curOps[k];
+            }
+          }
+          savePendingOps(curOps);
+        } else if (Object.keys(pendingSnapshot).length > 0) {
+          // Already matched cloud -> clear stale pending ops
+          const curOps = getPendingOps();
+          for (const [k, snapOp] of Object.entries(pendingSnapshot)) {
+            if (curOps[k] && Number(curOps[k].ts || 0) <= Number(snapOp.ts || 0)) {
+              delete curOps[k];
+            }
+          }
+          savePendingOps(curOps);
+        }
+
+        // Re-apply any new op added while awaiting network
+        const finalMerged = crdtMerge(syncedState.deleted, syncedState.restored, getPendingOps());
+        REMOTE_DELETED = finalMerged.deleted;
+        REMOTE_RESTORED = finalMerged.restored;
+        CLOUD_SYNCED_ONCE = true;
+        SYNC_FAIL_COUNT = 0;
+        syncSucceeded = true;
+        saveUploadLog(finalMerged.deleted);
+        saveRestoredMap(finalMerged.restored);
+
+        const nowLabel = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        setCloudBadge("ok", `🟢 Sync ${nowLabel}`, "Sincronización activa");
+
+        const newLogSig = syncSigOf(finalMerged.deleted, finalMerged.restored);
+        if (manual || newLogSig !== prevLogSig) {
+          render();
+        }
+        return true;
+      } catch (e) {
+        SYNC_FAIL_COUNT = Math.min(SYNC_FAIL_COUNT + 1, 6);
+        const errMsg = (e && e.message) ? String(e.message) : "Error de red";
+        setCloudBadge("warn", "⚠️ Reintentando...", errMsg);
+        return false;
+      } finally {
+        SYNC_IN_FLIGHT = false;
+        const hasPending = Object.keys(getPendingOps()).length > 0;
+        if (SYNC_NEEDED_AGAIN || hasPending) {
+          SYNC_NEEDED_AGAIN = false;
+          const delayMs = syncSucceeded
+            ? 400
+            : Math.min(15000, Math.round(1500 * Math.pow(1.8, Math.max(0, SYNC_FAIL_COUNT - 1))));
+          SYNC_RETRY_TIMER = setTimeout(() => syncCloud(false), delayMs);
+        }
+      }
+    }
+
+    function queueSyncOp(vid, entryOrNull) {
+      const ts = Date.now();
+      const ops = getPendingOps();
+      const log = getUploadLog();
+      const resMap = getRestoredMap();
+      if (entryOrNull) {
+        const stamped = { ...entryOrNull, ts };
+        ops[vid] = { op: "del", ts, entry: stamped };
+        log[vid] = stamped;
+        REMOTE_DELETED[vid] = stamped;
+      } else {
+        ops[vid] = { op: "res", ts };
+        delete log[vid];
+        delete REMOTE_DELETED[vid];
+        resMap[vid] = ts;
+        REMOTE_RESTORED[vid] = ts;
+      }
+      savePendingOps(ops);
+      saveUploadLog(log);
+      saveRestoredMap(resMap);
+      syncCloud(false);
+    }
+
+    function format24hTime(rawTime, tsVal) {
+      if (rawTime) {
+        const s = String(rawTime).trim();
+        const m12 = s.match(/^(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap])\.?\s*m\.?$/i);
+        if (m12) {
+          let hh = parseInt(m12[1], 10);
+          const mm = m12[2];
+          const ap = m12[3].toLowerCase();
+          if (ap === "p" && hh < 12) hh += 12;
+          if (ap === "a" && hh === 12) hh = 0;
+          return `${String(hh).padStart(2, "0")}:${mm}`;
+        }
+        const m24 = s.match(/^(\d{1,2}):(\d{2})/);
+        if (m24) return `${String(parseInt(m24[1], 10)).padStart(2, "0")}:${m24[2]}`;
+      }
+      if (tsVal && Number(tsVal) > 1e11) {
+        const d = new Date(Number(tsVal));
+        return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      }
+      return "--:--";
+    }
+
+    function timeToMinutes(hhmm) {
+      const m = String(hhmm || "").match(/^(\d{2}):(\d{2})$/);
+      return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : 9999;
+    }
+
+    function formatAgoFromTime(hhmm) {
+      const m = String(hhmm || "").match(/^(\d{2}):(\d{2})$/);
+      if (!m) return "";
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const itemMin = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      const diff = nowMin - itemMin;
+      if (diff < 0 || diff > 1440) return "";
+      if (diff < 1) return "ahora mismo";
+      if (diff < 60) return `hace ${diff} min`;
+      const h = Math.floor(diff / 60);
+      const rem = diff % 60;
+      return rem ? `hace ${h}h ${rem}m` : `hace ${h}h`;
+    }
+
+    function detectTodayBucket(item) {
+      const ok = normalizeOwnerTab(item.owner_key || item.channel_key || "");
+      if (["c1", "c2", "c3", "c4", "c5"].includes(ok)) return ok;
+      const own = String(item.owner || item.title || "").toLowerCase();
+      if (own.includes("movly") || own.includes("rimly") || own.includes("hoop") || own.includes("canasta")) return "c5";
+      if (own.includes("nookly") || own.includes("hogar") || own.includes("cocina")) return "c4";
+      if (own.includes("luneva") || own.includes("belleza") || own.includes("beauty")) return "c3";
+      if (own.includes("cubbyco") || own.includes("niño") || own.includes("bebé")) return "c2";
+      return "c1";
+    }
+
+    const TODAY_BUCKETS = [
+      { key: "c1", label: "🐾 C1 · Pawly (Mascotas)", short: "🐾 C1", hint: "📸 Instagram · 📘 Facebook (EN)" },
+      { key: "c2", label: "🧸 C2 · CubbyCo (Niños y Padres)", short: "🧸 C2", hint: "📸 Instagram · 📘 Facebook (EN)" },
+      { key: "c3", label: "✨ C3 · Luneva (Belleza)", short: "✨ C3", hint: "📸 Instagram · 📘 Facebook (EN)" },
+      { key: "c4", label: "🏠 C4 · Nookly (Hogar y Cocina)", short: "🏠 C4", hint: "📸 Instagram · 📘 Facebook (EN)" },
+      { key: "c5", label: "🏀 C5 · Movly (Deporte y Bienestar)", short: "🏀 C5", hint: "📸 Instagram · 📘 Facebook (EN)" }
+    ];
+
+    let ACTIVE_TODAY_FILTER = "all";
+    function setTodayFilter(f) {
+      ACTIVE_TODAY_FILTER = f || "all";
+      render();
+    }
+
+    function buildLogEntry(v) {
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      return {
+        id: v.id,
+        ts: Date.now(),
+        date: todayKey(),
+        time: hhmm,
+        owner_key: normalizeOwnerTab(v.owner_key || "c1") || "c1",
+        channel_key: v.channel_key || normalizeOwnerTab(v.owner_key || "c1") || "c1",
+        owner: v.owner_label || "🐾 Canal 1 · Pawly",
+        engine: v.engine_label || v.engine_key || "flow",
+        account: v.account_id || "",
+        location: v.location_tag || v.location || "",
+        keyword: v.comment_keyword || "",
+        title: v.title || v.id,
+        caption: v.caption || "",
+        pinned_comment: v.pinned_comment || ""
+      };
+    }
+
+    function isOwnerTab(tab) {
+      return ["c1", "c2", "c3", "c4", "c5"].includes(tab);
+    }
+
+    function markUploadedAuto(v, reasonMsg) {
+      const log = getUploadLog();
+      if (log[v.id]) return;
+      const entry = buildLogEntry(v);
+      queueSyncOp(v.id, entry);
+
+      const card = Array.from(document.querySelectorAll("article.card")).find(el => el.dataset.vid === v.id);
+      if (card && isOwnerTab(ACTIVE_TAB)) {
+        card.classList.add("auto-hiding");
+        showToast(reasonMsg || "✅ Marcado como subido");
+        setTimeout(() => render(), 280);
+      } else {
+        showToast(reasonMsg || "✅ Marcado como subido");
+        render();
+      }
+    }
+
+    function bustUrl(u) {
+      if (!u) return "";
+      const v = (MANIFEST && MANIFEST.build_ts) ? MANIFEST.build_ts : Date.now();
+      return u + (u.includes("?") ? "&" : "?") + "v=" + encodeURIComponent(v);
+    }
+
+    function onNativeDownloadClick(v, el) {
+      el.innerHTML = "✓ Descargado";
+      const log = getUploadLog();
+      const entry = log[v.id] || buildLogEntry(v);
+      queueSyncOp(v.id, entry);
+      showToast("⬇️ Descargado · guardado en Hoy");
+
+      const card = Array.from(document.querySelectorAll("article.card")).find(c => c.dataset.vid === v.id);
+      if (card && isOwnerTab(ACTIVE_TAB)) {
+        setTimeout(() => {
+          card.classList.add("auto-hiding");
+          setTimeout(() => render(), 280);
+        }, 1200);
+      } else {
+        setTimeout(() => render(), 600);
+      }
+    }
+
+    function openStoryModal(url, filename) {
+      const m = document.getElementById("storyModal");
+      const img = document.getElementById("storyModalImg");
+      const dl = document.getElementById("storyModalDl");
+      if (!m || !img || !dl) return;
+      img.src = url;
+      dl.href = url + (url.includes("?") ? "&" : "?") + "dl=1";
+      dl.setAttribute("download", filename || "historia_ig.jpg");
+      m.classList.add("open");
+    }
+    function closeStoryModal() {
+      const m = document.getElementById("storyModal");
+      if (m) m.classList.remove("open");
+    }
+
+    function toggleUploadedToday(v) {
+      const log = getUploadLog();
+      if (log[v.id]) {
+        queueSyncOp(v.id, null);
+        showToast("↩️ Devuelto a pendientes");
+      } else {
+        const entry = buildLogEntry(v);
+        queueSyncOp(v.id, entry);
+        showToast("✅ Marcado en Subidos HOY");
+      }
+      render();
+    }
+
+    function buildTodayTextDump(todayEntries) {
+      const tDate = todayKey();
+      const grouped = new Map(TODAY_BUCKETS.map(b => [b.key, []]));
+      todayEntries.forEach(item => {
+        const bk = detectTodayBucket(item);
+        if (!grouped.has(bk)) grouped.set(bk, []);
+        grouped.get(bk).push(item);
+      });
+      const lines = [`=== RESUMEN SUBIDOS HOY (${tDate}) · ${todayEntries.length} VÍDEOS ===`];
+      TODAY_BUCKETS.forEach(b => {
+        const arr = (grouped.get(b.key) || []).sort((a, c) => timeToMinutes(format24hTime(a.time, a.ts)) - timeToMinutes(format24hTime(c.time, c.ts)));
+        const times = arr.map(x => format24hTime(x.time, x.ts)).join(", ");
+        lines.push(`• ${b.label}: ${arr.length}${times ? " (" + times + ")" : ""}`);
+      });
+      lines.push("");
+      TODAY_BUCKETS.forEach(b => {
+        const arr = (grouped.get(b.key) || []).sort((a, c) => timeToMinutes(format24hTime(a.time, a.ts)) - timeToMinutes(format24hTime(c.time, c.ts)));
+        if (!arr.length) return;
+        lines.push(`========== ${b.label} (${arr.length}) ==========`);
+        arr.forEach((item, i) => {
+          const t24 = format24hTime(item.time, item.ts);
+          lines.push(`#${i + 1} [${t24} · ${item.engine || "🎬 Flow"}] ${item.title || item.id}`);
+          if (item.location) lines.push(`UBICACIÓN: ${item.location}`);
+          if (item.caption) lines.push(`TEXTO + HASHTAGS:\n${item.caption}`);
+          lines.push("----------------------------------------");
+        });
+        lines.push("");
+      });
+      return lines.join("\n");
+    }
+
+    function setTab(tab) {
+      ACTIVE_TAB = tab;
+      if (isOwnerTab(tab)) LAST_CHANNEL_TAB = tab;
+      ACTIVE_ENGINE = "all";
+      ACTIVE_VIEW = "videos";
+      try { localStorage.setItem(LAST_TAB_KEY, tab); } catch (e) {}
+      render();
+      syncCloud(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setView(v) {
+      ACTIVE_VIEW = (v === "kit") ? "kit" : "videos";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setEngine(eng) {
+      ACTIVE_ENGINE = eng;
+      render();
+    }
+
+    const OWNER_META = {
+      c1: {
+        title: "🐾 Canal 1 · Pawly (Mascotas: Perros y Gatos)",
+        sub: "POCO X8 Segundo Espacio (Datos 4G/5G · 0 VPN) · Marca fija para perros y gatos (@pawly.us). Producto activo #1: Peluche saltarín USB · ⛔ Sin link en bio el Día 1.",
+        pills: [
+          { cls: "us", text: "🐾 Perros y Gatos · @pawly.us" },
+          { cls: "ig", text: "📸 Instagram Reels · 📘 Página FB" },
+          { cls: "data", text: "🇺🇸 Mercado EE. UU. · EN" }
+        ]
+      },
+      c2: {
+        title: "🧸 Canal 2 · CubbyCo (Niños, Bebés y Padres)",
+        sub: "POCO X8 Segundo Espacio (Datos 4G/5G · 0 VPN) · Marca fija enfocada a padres, bebés y regalos sin pantallas (@cubbyco.us) · ⛔ Sin menores en cámara · Sin link el Día 1.",
+        pills: [
+          { cls: "us", text: "🧸 Padres y Bebés · @cubbyco.us" },
+          { cls: "ig", text: "📸 Instagram Reels · 📘 Página FB" },
+          { cls: "data", text: "🇺🇸 Mercado EE. UU. · EN" }
+        ]
+      },
+      c3: {
+        title: "✨ Canal 3 · Luneva (Belleza y Cuidado Personal)",
+        sub: "POCO X8 Segundo Espacio (Datos 4G/5G · 0 VPN) · #1 en Social Commerce EE. UU. (25–30 % cuota) · Herramientas físicas de pelo/tocador (@luneva.us) · ⛔ 0 promesas médicas.",
+        pills: [
+          { cls: "us", text: "✨ Beauty Tools · @luneva.us" },
+          { cls: "ig", text: "📸 Instagram Reels · 📘 Página FB" },
+          { cls: "data", text: "🇺🇸 Top #1 EE. UU. · EN" }
+        ]
+      },
+      c4: {
+        title: "🏠 Canal 4 · Nookly (Hogar, Cocina y Organización)",
+        sub: "POCO X8 Segundo Espacio (Datos 4G/5G · 0 VPN) · Gadgets de cocina, lámparas sin cable y orden (@nookly.us) · Conversión ~2,9 % en EE. UU. · ⛔ Sin link el Día 1.",
+        pills: [
+          { cls: "us", text: "🏠 Home & Kitchen · @nookly.us" },
+          { cls: "ig", text: "📸 Instagram Reels · 📘 Página FB" },
+          { cls: "data", text: "🇺🇸 Alta Conversión · EN" }
+        ]
+      },
+      c5: {
+        title: "🏀 Canal 5 · Movly (Deporte en Casa y Bienestar)",
+        sub: "POCO X8 Segundo Espacio (Datos 4G/5G · 0 VPN) · Juegos indoor, deporte en casa y recuperación (@movly.us). Producto activo #1: Canasta LED Puerta · ⛔ Sin link el Día 1.",
+        pills: [
+          { cls: "us", text: "🏀 Home Fun & Wellness · @movly.us" },
+          { cls: "ig", text: "📸 Instagram Reels · 📘 Página FB" },
+          { cls: "data", text: "🇺🇸 Mercado EE. UU. · EN" }
+        ]
+      }
+    };
+
+    function renderOwnerKit(tab) {
+      const bk = MANIFEST.brand_kit;
+      const kit = bk && bk.kits && bk.kits[tab];
+      if (!kit) return `<div class="empty-state">Sin kit de marca configurado para esta cuenta.</div>`;
+      const avUrl = bustUrl(kit.avatar_url || bk.avatar_url || "");
+      const avFile = kit.avatar_filename || bk.avatar_filename || "profile_pawly.jpg";
+      const bios = (kit.bios || []).filter(b => !["tt", "tiktok", "yt", "youtube"].includes(String(b.id || "").toLowerCase()));
+      const replies = kit.instantdm_replies || [];
+      const highlights = kit.highlights || [];
+      const username = String(kit.username || kit.handle || "").replace(/^@+/, "");
+      const altUsers = Array.isArray(kit.alt_usernames) ? kit.alt_usernames : [];
+      const borderByTab = {
+        c1: "rgba(217, 93, 43, 0.45)",
+        c2: "rgba(92, 122, 103, 0.45)",
+        c3: "rgba(181, 114, 123, 0.45)",
+        c4: "rgba(59, 107, 80, 0.45)",
+        c5: "rgba(249, 115, 22, 0.45)"
+      };
+
+      const profileCard = `
+        <section class="kit-card" style="border-color: ${borderByTab[tab] || "rgba(249, 115, 22, 0.45)"};">
+          <div class="acc-header">
+            <img class="acc-avatar" src="${escapeHtml(avUrl)}" alt="${escapeHtml(kit.display_name)}" />
+            <div class="acc-meta">
+              <div class="acc-top-badges"><span class="badge usa">${escapeHtml(kit.lang_label || "Marca")}</span></div>
+              <div class="acc-title">${escapeHtml(kit.display_name)}</div>
+              <div class="acc-handle-sub">@${escapeHtml(username)} · ${escapeHtml(kit.handle)}</div>
+            </div>
+          </div>
+          <div class="mini-row">
+            <div class="mini-left"><span class="mini-lbl">Nombre</span><span class="mini-val">${escapeHtml(kit.display_name)}</span></div>
+            <button type="button" class="btn-mini js-k-copy" data-txt="${escapeHtml(kit.display_name)}">📋 Copiar</button>
+          </div>
+          <div class="mini-row">
+            <div class="mini-left"><span class="mini-lbl">Usuario</span><span class="mini-val">@${escapeHtml(username)}</span></div>
+            <button type="button" class="btn-mini js-k-copy" data-txt="${escapeHtml(username)}">📋 Copiar</button>
+          </div>
+          ${altUsers.length ? `
+            <div class="alt-user-bar">
+              <span class="alt-user-lbl">Si está cogido:</span>
+              ${altUsers.map(u => {
+                const cleanU = String(u).replace(/^@+/, "");
+                return `<button type="button" class="alt-user-chip js-k-copy" data-txt="${escapeHtml(cleanU)}">@${escapeHtml(cleanU)}</button>`;
+              }).join("")}
+            </div>
+          ` : ""}
+          <div class="mini-row">
+            <div class="mini-left"><span class="mini-lbl">Web / Tienda</span><span class="mini-val">https://${escapeHtml(kit.handle)}</span></div>
+            <button type="button" class="btn-mini js-k-copy" data-txt="https://${escapeHtml(kit.handle)}">📋 Copiar</button>
+          </div>
+          ${kit.supplier_note ? `<div class="mini-note">📦 Proveedor: <b>${escapeHtml(kit.supplier_note)}</b></div>` : ""}
+          <a class="btn btn-dl btn-full" href="${escapeHtml(avUrl)}&dl=1" download="${escapeHtml(avFile)}">⬇️ Descargar Foto de Perfil</a>
+        </section>
+      `;
+
+      const highlightsCard = highlights.length ? `
+        <section class="kit-card">
+          <div class="kit-sec-title">
+            <span>⭕ Destacadas IG (Portada + Historias 9:16)</span>
+            <span class="kit-sec-sub">${highlights.length} destacadas</span>
+          </div>
+          <div class="mini-note" style="margin-top:-4px; margin-bottom:10px;">Sube las 2 historias 9:16 a tu Historia de Instagram, guárdalas en la destacada y pon su portada redonda. Toca una historia para verla en grande.</div>
+          <div class="kit-hl-list">
+            ${highlights.map(h => `
+              <div class="kit-hl-card">
+                <div class="kit-hl-top">
+                  <div class="kit-hl-left">
+                    <img src="${escapeHtml(bustUrl(h.url))}" alt="${escapeHtml(h.label)}" />
+                    <div>
+                      <div class="kit-hl-name">${escapeHtml(h.label)}</div>
+                      <div class="kit-hl-sub">${(h.stories || []).length} historias 9:16 listas</div>
+                    </div>
+                  </div>
+                  <a class="btn-mini" style="text-decoration:none;" href="${escapeHtml(bustUrl(h.url))}&dl=1" download="${escapeHtml(h.filename)}">⬇️ Portada</a>
+                </div>
+                ${(h.stories && h.stories.length) ? `
+                  <div class="kit-hl-stories">
+                    ${h.stories.map((st, si) => {
+                      const stUrl = bustUrl(st.url);
+                      return `
+                        <div class="kit-story-card">
+                          <img class="kit-story-thumb js-story-zoom" src="${escapeHtml(stUrl)}" data-url="${escapeHtml(stUrl)}" data-fn="${escapeHtml(st.filename)}" alt="${escapeHtml(st.label)}" loading="lazy" />
+                          <a class="kit-story-dl" href="${escapeHtml(stUrl)}&dl=1" download="${escapeHtml(st.filename)}">⬇️ Historia ${si + 1}</a>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                ` : ""}
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      ` : "";
+
+      const biosCard = `
+        <section class="kit-card">
+          <div class="kit-sec-title">
+            <span>📝 Bios · Instagram y Facebook</span>
+            <span class="kit-sec-sub">${bios.length} textos</span>
+          </div>
+          ${bios.map((b, idx) => `
+            <div class="kit-bio-box">
+              <div class="kit-bio-head">
+                <div>
+                  <div class="kit-bio-plat">${escapeHtml(b.platform)}</div>
+                  <div class="kit-bio-lim">${escapeHtml(b.limit || "")}</div>
+                </div>
+                <button type="button" class="btn-mini js-k-bio" data-bidx="${idx}">📋 Copiar</button>
+              </div>
+              <div class="kit-bio-txt">${escapeHtml(b.text)}</div>
+            </div>
+          `).join("")}
+        </section>
+      `;
+
+      const repliesCard = `
+        <section class="kit-card">
+          <div class="kit-sec-title">
+            <span>💬 Respuestas Automáticas (InstantDM · 0% DM)</span>
+            <span class="kit-sec-sub">Rotar las ${replies.length}</span>
+          </div>
+          <div class="mini-note" style="margin-top:-4px; margin-bottom:10px;">Sin la palabra "link", sin DM y sin URL para 0 % penalización. Pega estas 5 respuestas cortas en InstantDM.</div>
+          ${replies.map((r, idx) => `
+            <div class="kit-reply-row">
+              <span class="kit-reply-num">#${idx + 1}</span>
+              <span class="kit-reply-txt">${escapeHtml(r)}</span>
+              <button type="button" class="btn-mini js-k-rep" data-ridx="${idx}">📋 Copiar</button>
+            </div>
+          `).join("")}
+        </section>
+      `;
+
+      return profileCard + highlightsCard + biosCard + repliesCard;
+    }
+
+    function bindOwnerKitButtons(tab) {
+      const bk = MANIFEST.brand_kit;
+      const kit = bk && bk.kits && bk.kits[tab];
+      if (!kit) return;
+      const bios = (kit.bios || []).filter(b => !["tt", "tiktok", "yt", "youtube"].includes(String(b.id || "").toLowerCase()));
+      document.querySelectorAll(".js-k-copy").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.txt || "", btn));
+      });
+      document.querySelectorAll(".js-k-bio").forEach(btn => {
+        const b = bios[Number(btn.dataset.bidx)];
+        if (b) btn.addEventListener("click", () => copyText(b.text, btn));
+      });
+      document.querySelectorAll(".js-k-rep").forEach(btn => {
+        const r = (kit.instantdm_replies || [])[Number(btn.dataset.ridx)];
+        if (r) btn.addEventListener("click", () => copyText(r, btn));
+      });
+      document.querySelectorAll(".js-story-zoom").forEach(img => {
+        img.addEventListener("click", () => openStoryModal(img.dataset.url || img.src, img.dataset.fn || "historia_ig.jpg"));
+      });
+    }
+
+    function render() {
+      const allActive = getActiveVideos();
+      const log = getUploadLog();
+      const today = todayKey();
+
+      const normOwner = (v) => normalizeOwnerTab(v.owner_key || "c1") || "c1";
+      const pools = {
+        c1: allActive.filter(v => normOwner(v) === "c1" && !log[v.id]),
+        c2: allActive.filter(v => normOwner(v) === "c2" && !log[v.id]),
+        c3: allActive.filter(v => normOwner(v) === "c3" && !log[v.id]),
+        c4: allActive.filter(v => normOwner(v) === "c4" && !log[v.id]),
+        c5: allActive.filter(v => normOwner(v) === "c5" && !log[v.id])
+      };
+      const totalPend = pools.c1.length + pools.c2.length + pools.c3.length + pools.c4.length + pools.c5.length;
+      const uploadedTodayItems = Object.values(log).filter(x => x.date === today);
+
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setText("cntC1Top", pools.c1.length);
+      setText("cntC2Top", pools.c2.length);
+      setText("cntC3Top", pools.c3.length);
+      setText("cntC4Top", pools.c4.length);
+      setText("cntC5Top", pools.c5.length);
+      setText("cntAllChannels", totalPend);
+      setText("cntToday", uploadedTodayItems.length);
+
+      if (!["c1", "c2", "c3", "c4", "c5", "today", "setup"].includes(ACTIVE_TAB)) ACTIVE_TAB = "c1";
+      if (isOwnerTab(ACTIVE_TAB)) LAST_CHANNEL_TAB = ACTIVE_TAB;
+
+      [["c1","C1"], ["c2","C2"], ["c3","C3"], ["c4","C4"], ["c5","C5"]].forEach(([k, suf]) => {
+        const bTop = document.getElementById("top" + suf);
+        if (bTop) bTop.classList.toggle("active", ACTIVE_TAB === k);
+      });
+      const bCh = document.getElementById("tabChannels");
+      const bTd = document.getElementById("tabToday");
+      const bSt = document.getElementById("tabSetup");
+      if (bCh) bCh.classList.toggle("active", isOwnerTab(ACTIVE_TAB));
+      if (bTd) bTd.classList.toggle("active", ACTIVE_TAB === "today");
+      if (bSt) bSt.classList.toggle("active", ACTIVE_TAB === "setup");
+
+      const viewSwitch = document.getElementById("viewSwitch");
+      const btnVV = document.getElementById("btnViewVideos");
+      const btnVK = document.getElementById("btnViewKit");
+      const engineBar = document.getElementById("engineBar");
+      const summaryCard = document.getElementById("summaryCard");
+      const sTitle = document.getElementById("summaryTitle");
+      const sMeta = document.getElementById("summaryMeta");
+      const sSub = document.getElementById("summarySub");
+      const sRules = document.getElementById("ownerRules");
+      const exportSlot = document.getElementById("todayExportSlot");
+      const listEl = document.getElementById("videoList");
+
+      summaryCard.style.display = "block";
+
+      if (isOwnerTab(ACTIVE_TAB)) {
+        const ownerPool = pools[ACTIVE_TAB] || [];
+        setText("cntViewVideos", ownerPool.length);
+        if (viewSwitch) viewSwitch.style.display = "grid";
+        if (btnVV) btnVV.classList.toggle("active", ACTIVE_VIEW === "videos");
+        if (btnVK) btnVK.classList.toggle("active", ACTIVE_VIEW === "kit");
+
+        const meta = OWNER_META[ACTIVE_TAB];
+        const kitTitles = {
+          c1: "🐾 Kit C1 · Pawly (Mascotas)",
+          c2: "🧸 Kit C2 · CubbyCo (Niños y Padres)",
+          c3: "✨ Kit C3 · Luneva (Belleza)",
+          c4: "🏠 Kit C4 · Nookly (Hogar y Cocina)",
+          c5: "🏀 Kit C5 · Movly (Deporte y Bienestar)"
+        };
+        sTitle.textContent = ACTIVE_VIEW === "kit" ? (kitTitles[ACTIVE_TAB] || "Kit de Marca") : `${meta.title} · ${ownerPool.length}`;
+        sMeta.textContent = MANIFEST.updated_at ? `Act: ${MANIFEST.updated_at.slice(5, 16)}` : "";
+        sSub.textContent = meta.sub;
+        sRules.innerHTML = meta.pills.map(p => `<span class="rule-pill ${p.cls}">${escapeHtml(p.text)}</span>`).join("");
+
+        if (ACTIVE_VIEW === "kit") {
+          engineBar.style.display = "none";
+          engineBar.innerHTML = "";
+          exportSlot.innerHTML = "";
+          listEl.innerHTML = renderOwnerKit(ACTIVE_TAB);
+          bindOwnerKitButtons(ACTIVE_TAB);
+          return;
+        }
+
+        const flowCnt = ownerPool.filter(v => (v.engine_key || "flow") === "flow").length;
+        const wanCnt = ownerPool.filter(v => (v.engine_key || "flow") === "wan").length;
+
+        if (wanCnt > 0 && flowCnt > 0) {
+          engineBar.style.display = "flex";
+          engineBar.innerHTML = [
+            `<button type="button" class="chip ${ACTIVE_ENGINE === "all" ? "active" : ""}" onclick="setEngine('all')">Todos (${ownerPool.length})</button>`,
+            `<button type="button" class="chip chip-flow ${ACTIVE_ENGINE === "flow" ? "active" : ""}" onclick="setEngine('flow')">🎬 Flow (${flowCnt})</button>`,
+            `<button type="button" class="chip chip-wan ${ACTIVE_ENGINE === "wan" ? "active" : ""}" onclick="setEngine('wan')">⚡ Wan (${wanCnt})</button>`
+          ].join("");
+        } else {
+          ACTIVE_ENGINE = "all";
+          engineBar.style.display = "none";
+          engineBar.innerHTML = "";
+        }
+
+        const pending = ACTIVE_ENGINE === "all"
+          ? ownerPool
+          : ownerPool.filter(v => (v.engine_key || "flow") === ACTIVE_ENGINE);
+
+        exportSlot.innerHTML = "";
+        if (!pending.length) {
+          const emptyNames = {
+            c1: "Canal 1 · Pawly (Mascotas)",
+            c2: "Canal 2 · CubbyCo (Niños y Padres)",
+            c3: "Canal 3 · Luneva (Belleza)",
+            c4: "Canal 4 · Nookly (Hogar y Cocina)",
+            c5: "Canal 5 · Movly (Deporte y Bienestar)"
+          };
+          listEl.innerHTML = `<div class="empty-state">🎨 Aún no hay vídeos cargados en <b>${emptyNames[ACTIVE_TAB] || ACTIVE_TAB}</b>.<br>Toca <b>🎨 Marca & Bios</b> arriba para descargar foto de perfil, destacadas reales, usuario y bios de Instagram y Facebook.</div>`;
+          return;
+        }
+        listEl.innerHTML = pending.map(v => renderCard(v, null)).join("");
+        bindCardButtons(pending);
+      } else if (ACTIVE_TAB === "setup") {
+        if (viewSwitch) viewSwitch.style.display = "none";
+        engineBar.style.display = "none";
+        engineBar.innerHTML = "";
+        exportSlot.innerHTML = "";
+        sTitle.textContent = "⚙️ Guía POCO X8 · Segundo Espacio (Solo IG & FB)";
+        sMeta.textContent = "0 Formateos";
+        sSub.textContent = "Configuración segura con Play Store oficial, correos Outlook y Meta Business Suite — sin formatear el móvil ni usar APKs externos.";
+        sRules.innerHTML = [
+          `<span class="rule-pill">📱 Segundo Espacio</span>`,
+          `<span class="rule-pill">✅ Play Store Oficial</span>`,
+          `<span class="rule-pill">📸 Solo IG + 📘 FB</span>`
+        ].join("");
+        listEl.innerHTML = `
+          <section class="setup-card">
+            <div class="setup-card-title">📧 1. Correo Outlook limpio (1 por canal)</div>
+            <div class="setup-card-sub">Crea un correo Outlook independiente por cada marca (nunca reutilices tu correo personal ni mezcles cuentas).</div>
+            <div class="setup-app-row">
+              <div class="setup-app-head">
+                <span class="setup-app-name">Outlook · Crear correo nuevo</span>
+                <span class="setup-app-tag">Web oficial</span>
+              </div>
+              <div class="setup-links-row">
+                <a class="setup-link-main outlook-btn" href="https://signup.live.com/" target="_blank" rel="noopener noreferrer">🆕 Crear cuenta Outlook</a>
+                <button type="button" class="setup-link-alt js-setup-copy" data-url="https://signup.live.com/">📋 URL</button>
+              </div>
+            </div>
+            <div class="setup-app-row">
+              <div class="setup-app-head">
+                <span class="setup-app-name">Outlook · Bandeja y códigos</span>
+                <span class="setup-app-tag">Web oficial</span>
+              </div>
+              <div class="setup-links-row">
+                <a class="setup-link-main outlook-btn" href="https://outlook.live.com/" target="_blank" rel="noopener noreferrer">📥 Abrir Outlook Web</a>
+                <button type="button" class="setup-link-alt js-setup-copy" data-url="https://outlook.live.com/">📋 URL</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="setup-card">
+            <div class="setup-card-title">📲 2. Apps Oficiales en Segundo Espacio (Solo Play Store)</div>
+            <div class="setup-card-sub">Instala SIEMPRE desde Google Play Store dentro del Segundo Espacio de tu POCO X8 (⛔ nunca APKs de Uptodown ni apps clonadoras).</div>
+
+            <div class="setup-app-row">
+              <div class="setup-app-head">
+                <span class="setup-app-name">📸 Instagram (Oficial)</span>
+                <span class="setup-app-tag">Google Play</span>
+              </div>
+              <div class="setup-links-row">
+                <a class="setup-link-main" href="https://play.google.com/store/apps/details?id=com.instagram.android" target="_blank" rel="noopener noreferrer">✅ Abrir en Play Store</a>
+              </div>
+            </div>
+
+            <div class="setup-app-row">
+              <div class="setup-app-head">
+                <span class="setup-app-name">📘 Facebook (Oficial · 1 perfil + 5 Páginas)</span>
+                <span class="setup-app-tag">Google Play</span>
+              </div>
+              <div class="setup-links-row">
+                <a class="setup-link-main" href="https://play.google.com/store/apps/details?id=com.facebook.katana" target="_blank" rel="noopener noreferrer">✅ Abrir en Play Store</a>
+              </div>
+            </div>
+
+            <div class="setup-app-row">
+              <div class="setup-app-head">
+                <span class="setup-app-name">📊 Meta Business Suite (Programar FB/IG)</span>
+                <span class="setup-app-tag">Google Play</span>
+              </div>
+              <div class="setup-links-row">
+                <a class="setup-link-main" href="https://play.google.com/store/apps/details?id=com.facebook.pages.app" target="_blank" rel="noopener noreferrer">✅ Abrir en Play Store</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="setup-card">
+            <div class="setup-card-title">✅ 3. Protocolo Seguro (Checklist @samuelruizz + Ritmo 5–7/día)</div>
+            <ul class="setup-check-list">
+              <li><b>1. Red estable (0 VPN):</b> Datos 4G/5G o Wi-Fi casa. <b>No actives/desactives modo avión</b> justo creando cuenta o subiendo vídeo.</li>
+              <li><b>2. Alta escalonada:</b> Crea primero <b>C1 (Pawly)</b> y <b>C5 (Movly)</b> (ya tienen vídeos). Añade C2, C3 y C4 dejando <b>2 días entre cada cuenta nueva</b>.</li>
+              <li><b>3. Instagram limpio:</b> Correo Outlook único, fecha <b>+18</b> (<code>01/01/2000</code>), <b>NO sincronizar contactos</b>, <b>NO vincular cuentas</b> en Centro de cuentas y <b>⛔ SIN link en bio el Día 1</b>.</li>
+              <li><b>4. Facebook Página (nunca 5 perfiles):</b> 1 perfil personal real y dentro crea las <b>5 Páginas</b>. Al subir logo, desmarca <b>«Compartir en el feed»</b> y abre <i>Inspiración para reels</i> + <i>Herramientas de monetización</i>.</li>
+              <li><b>5. Sistema «2 a tope + 3 vivas»:</b> Sube <b>5–7 Reels/día</b> (1 cada 1,5–2 h entre 14:00 y 01:00 hora España, usando 3–4 en <b>Trial Reels</b>) en las 2 cuentas de sprint, y <b>1–2/día</b> en las otras 3.</li>
+              <li><b>6. Cero formateos:</b> Si un producto no saca outlier en 48 h, archiva sus vídeos flojos y sube el siguiente producto del mismo nicho en esa misma cuenta.</li>
+            </ul>
+          </section>
+        `;
+        listEl.querySelectorAll(".js-setup-copy").forEach(btn => {
+          btn.addEventListener("click", () => copyText(btn.dataset.url || "", btn));
+        });
+      } else {
+        // Pestaña HOY — Panel claro por canal (C1..C5)
+        if (viewSwitch) viewSwitch.style.display = "none";
+        engineBar.style.display = "none";
+        sTitle.textContent = `✅ Subidos HOY (${uploadedTodayItems.length})`;
+        sMeta.textContent = today;
+        sSub.textContent = "Control limpio de los 5 canales (Solo Instagram + Facebook) con horas 24h.";
+        sRules.innerHTML = "";
+
+        const grouped = new Map(TODAY_BUCKETS.map(b => [b.key, []]));
+        uploadedTodayItems.forEach(item => {
+          const bk = detectTodayBucket(item);
+          if (!grouped.has(bk)) grouped.set(bk, []);
+          grouped.get(bk).push(item);
+        });
+        grouped.forEach((arr) => {
+          arr.sort((a, b) => timeToMinutes(format24hTime(a.time, a.ts)) - timeToMinutes(format24hTime(b.time, b.ts)));
+        });
+
+        const kpiHtml = `
+          <div class="today-kpi-grid">
+            ${TODAY_BUCKETS.map(b => {
+              const arr = grouped.get(b.key) || [];
+              const last = arr.length ? arr[arr.length - 1] : null;
+              const lastT = last ? format24hTime(last.time, last.ts) : "";
+              const ago = lastT ? formatAgoFromTime(lastT) : "";
+              const isAct = ACTIVE_TODAY_FILTER === b.key;
+              return `
+                <button type="button" class="today-kpi ${isAct ? "active" : ""}" onclick="setTodayFilter('${isAct ? "all" : b.key}')">
+                  <div class="today-kpi-top">
+                    <span class="today-kpi-name">${b.short}</span>
+                    <span class="today-kpi-cnt ${arr.length === 0 ? "zero" : ""}">${arr.length}</span>
+                  </div>
+                  <div class="today-kpi-sub">${last ? `Último: <b>${lastT}</b>${ago ? " · " + ago : ""}` : `Sin subidas hoy · ${b.hint}`}</div>
+                </button>`;
+            }).join("")}
+          </div>
+          <div class="today-filter-bar">
+            <button type="button" class="chip ${ACTIVE_TODAY_FILTER === "all" ? "active" : ""}" onclick="setTodayFilter('all')">Todos (${uploadedTodayItems.length})</button>
+            ${TODAY_BUCKETS.map(b => {
+              const c = (grouped.get(b.key) || []).length;
+              return `<button type="button" class="chip ${ACTIVE_TODAY_FILTER === b.key ? "active" : ""}" onclick="setTodayFilter('${b.key}')">${b.short} (${c})</button>`;
+            }).join("")}
+          </div>
+        `;
+
+        if (uploadedTodayItems.length > 0) {
+          const visibleBuckets = ACTIVE_TODAY_FILTER === "all"
+            ? TODAY_BUCKETS.filter(b => (grouped.get(b.key) || []).length > 0)
+            : TODAY_BUCKETS.filter(b => b.key === ACTIVE_TODAY_FILTER);
+
+          const groupsHtml = visibleBuckets.map(b => {
+            const arr = grouped.get(b.key) || [];
+            if (!arr.length) {
+              return `<div class="today-group"><div class="today-group-hdr"><span class="today-group-title">${b.label}</span><span class="today-group-meta">0 subidos</span></div><div class="today-kpi-sub">Todavía no has subido ningún vídeo aquí hoy. ${b.hint}.</div></div>`;
+            }
+            const hoursList = arr.map(x => format24hTime(x.time, x.ts)).join(" · ");
+            return `
+              <section class="today-group">
+                <div class="today-group-hdr">
+                  <span class="today-group-title">${b.label} (${arr.length})</span>
+                  <span class="today-group-meta">🕒 ${hoursList}</span>
+                </div>
+                ${arr.map((item, idx) => {
+                  const t24 = format24hTime(item.time, item.ts);
+                  const ago = formatAgoFromTime(t24);
+                  const eng = item.engine || "🎬 Flow";
+                  const kw = item.keyword ? `🔑 "${item.keyword}"` : "";
+                  const loc = item.location ? `📍 ${item.location}` : "";
+                  return `
+                    <div class="today-item" data-today-id="${escapeHtml(item.id)}">
+                      <div class="today-item-top">
+                        <span class="today-time-pill">#${idx + 1} · 🕒 ${t24}${ago ? " (" + ago + ")" : ""}</span>
+                        <div class="today-item-badges">
+                          <span class="today-mini-badge">${escapeHtml(eng)}</span>
+                          ${kw ? `<span class="today-mini-badge">${escapeHtml(kw)}</span>` : ""}
+                          ${loc ? `<span class="today-mini-badge">${escapeHtml(loc)}</span>` : ""}
+                        </div>
+                      </div>
+                      <div class="today-item-title">${escapeHtml(item.title || item.id)}</div>
+                      <div class="today-item-actions">
+                        <button type="button" class="btn-mini js-t-cap" data-tid="${escapeHtml(item.id)}">📋 Copiar Texto + Hashtags</button>
+                      </div>
+                      <details class="today-item-details">
+                        <summary>👁️ Ver texto y hashtags completos</summary>
+                        <div class="today-item-text">${escapeHtml(item.caption || "(sin texto)")}</div>
+                      </details>
+                    </div>`;
+                }).join("")}
+              </section>`;
+          }).join("");
+
+          const filteredItems = ACTIVE_TODAY_FILTER === "all"
+            ? uploadedTodayItems
+            : (grouped.get(ACTIVE_TODAY_FILTER) || []);
+          const dump = buildTodayTextDump(filteredItems);
+
+          exportSlot.innerHTML = `
+            ${kpiHtml}
+            ${groupsHtml}
+            <div class="today-export-box">
+              <div class="today-export-title">
+                <span>📋 Resumen completo para copiar (${filteredItems.length})</span>
+              </div>
+              <button type="button" class="btn btn-copy btn-full" id="btnCopyAllToday">📋 Copiar resumen + textos (${filteredItems.length})</button>
+              <details class="today-item-details" style="margin-top:8px;border-top:none;padding-top:0;">
+                <summary>📄 Ver / seleccionar texto completo</summary>
+                <textarea class="today-preview" readonly>${escapeHtml(dump)}</textarea>
+              </details>
+            </div>
+          `;
+          const byId = new Map(uploadedTodayItems.map(x => [x.id, x]));
+          const bAll = document.getElementById("btnCopyAllToday");
+          if (bAll) bAll.addEventListener("click", (ev) => copyText(dump, ev.currentTarget));
+          exportSlot.querySelectorAll(".js-t-cap").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const it = byId.get(btn.dataset.tid);
+              if (it) copyText(it.caption || "", btn);
+            });
+          });
+        } else {
+          exportSlot.innerHTML = `${kpiHtml}<div class="empty-state" style="margin-bottom:14px;">Todavía no hay vídeos marcados hoy.</div>`;
+        }
+        const uploadedTodayIds = new Set(uploadedTodayItems.map(x => x.id));
+        const uploadedVideos = allActive.filter(v => Boolean(log[v.id])).sort((a, b) => (uploadedTodayIds.has(b.id) ? 1 : 0) - (uploadedTodayIds.has(a.id) ? 1 : 0));
+        listEl.innerHTML = uploadedVideos.map(v => renderCard(v, log[v.id])).join("");
+        bindCardButtons(uploadedVideos);
+      }
+    }
+
+    function renderCard(v, logEntry) {
+      const left = daysLeft(v.expires_at);
+      const ttlText = left <= 1 ? "⏳ Hoy" : `⏳ ${left}d`;
+      const isDone = Boolean(logEntry);
+      const engKey = v.engine_key || "flow";
+      const engLabel = engKey === "wan" ? "⚡ Wan" : "🎬 Flow";
+      const ownKey = normalizeOwnerTab(v.owner_key || "c1") || "c1";
+      const ownLabelMap = {
+        c1: "🐾 C1 · Pawly",
+        c2: "🧸 C2 · CubbyCo",
+        c3: "✨ C3 · Luneva",
+        c4: "🏠 C4 · Nookly",
+        c5: "🏀 C5 · Movly"
+      };
+      const ownLabel = ownLabelMap[ownKey] || ownLabelMap.c1;
+      const ownCls = `own-${ownKey}`;
+      const locCls = "usa";
+      const platState = getVidPlats();
+
+      const p4 = [["IG","📸 Instagram"], ["FB","📘 Facebook"]];
+      const barColMap = { c1: "#fdba74", c2: "#bbf7d0", c3: "#fbcfe8", c4: "#a7f3d0", c5: "#fed7aa" };
+      const barCol = barColMap[ownKey] || "#fdba74";
+      const barTitleMap = {
+        c1: "🐾 Canal 1 · Pawly (📸 IG Reels · 📘 Página FB · EN)",
+        c2: "🧸 Canal 2 · CubbyCo (📸 IG Reels · 📘 Página FB · EN)",
+        c3: "✨ Canal 3 · Luneva (📸 IG Reels · 📘 Página FB · EN)",
+        c4: "🏠 Canal 4 · Nookly (📸 IG Reels · 📘 Página FB · EN)",
+        c5: "🏀 Canal 5 · Movly (📸 IG Reels · 📘 Página FB · EN)"
+      };
+      const barTitle = barTitleMap[ownKey] || barTitleMap.c1;
+      const platBarHtml = `
+        <div class="field-label" style="color:${barCol};">${barTitle}</div>
+        <div class="vid-plat-grid">
+          ${p4.map(([pk, pl]) => {
+            const ok = Boolean(platState[`${v.id}_${pk}`]);
+            return `<button type="button" class="vid-plat-btn js-vplat ${ok ? "done" : ""}" data-vplat="${pk}">${ok ? "✅" : ""} ${pl}</button>`;
+          }).join("")}
+        </div>
+      `;
+
+      return `
+        <article class="card ${isDone ? "uploaded" : ""}" data-vid="${escapeHtml(v.id)}">
+          <div class="card-head">
+            <div class="badges">
+              <span class="badge ${ownCls}">${ownLabel}</span>
+              <span class="badge ${engKey === "wan" ? "eng-wan" : "eng-flow"}">${engLabel}</span>
+              <span class="badge ${locCls}">📍 ${escapeHtml(v.location || "Worldwide")}</span>
+              ${v.post_slot ? `<span class="badge">⏰ ${escapeHtml(v.post_slot)}</span>` : ""}
+              <span class="badge ttl">${ttlText}</span>
+              ${isDone ? `<span class="badge ok">✅ Subido</span>` : ""}
+            </div>
+            <span style="font-size:12px; color:#94a3b8; font-weight:700;">${escapeHtml(v.size_mb)} MB</span>
+          </div>
+
+          <div class="card-title">${escapeHtml(v.title)}</div>
+
+          <div class="video-box">
+            <video controls playsinline preload="metadata" src="${escapeHtml(bustUrl(v.video_url))}#t=0.3"></video>
+          </div>
+
+          ${platBarHtml}
+
+          <div class="field-label">Texto + Hashtags (1 toque)</div>
+          <div class="text-box">${escapeHtml(v.caption)}</div>
+
+          <div class="btn-grid">
+            <a class="btn btn-dl js-dl" href="${escapeHtml(bustUrl(v.video_url))}&dl=1" download="${escapeHtml(v.filename)}">⬇️ Descargar MP4</a>
+            <button type="button" class="btn btn-copy js-copy-cap">📋 Copiar Texto</button>
+            <button type="button" class="btn btn-mark btn-full js-toggle ${isDone ? "is-done" : ""}">
+              ${isDone ? "↩️ Quitar de Subidos HOY" : "✅ Ya lo subí hoy"}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindCardButtons(list) {
+      const byId = new Map(list.map(v => [v.id, v]));
+      document.querySelectorAll("article.card").forEach(card => {
+        const v = byId.get(card.dataset.vid);
+        if (!v) return;
+        const dlBtn = card.querySelector(".js-dl");
+        const capBtn = card.querySelector(".js-copy-cap");
+        const tgBtn = card.querySelector(".js-toggle");
+
+        if (dlBtn) dlBtn.addEventListener("click", () => onNativeDownloadClick(v, dlBtn));
+        if (capBtn) capBtn.addEventListener("click", () => copyText(v.caption, capBtn));
+        if (tgBtn) tgBtn.addEventListener("click", () => toggleUploadedToday(v));
+        card.querySelectorAll(".js-vplat").forEach(b => {
+          b.addEventListener("click", () => toggleVidPlat(v.id, b.dataset.vplat));
+        });
+      });
+    }
+
+    let LAST_MANIFEST_SIG = "";
+
+    async function loadManifest(manual = false) {
+      try {
+        const url = "manifest.json?nocache=" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        const r = await fetch(url, { cache: "no-store" });
+        if (!r.ok) throw new Error("Manifest HTTP " + r.status);
+        const data = await r.json();
+        MANIFEST = data;
+        await syncCloud(manual);
+        const sig = JSON.stringify([data.build_ts || "", data.updated_at || "", (data.videos || []).map(x => x.id), Object.keys(REMOTE_DELETED).sort()]);
+        if (manual || sig !== LAST_MANIFEST_SIG) {
+          LAST_MANIFEST_SIG = sig;
+          render();
+          if (manual) showToast("🔄 Portal sincronizado");
+        }
+      } catch (e) {
+        await syncCloud(false);
+        if (manual) showToast("⚠️ Sin conexión, reintentando...");
+      }
+    }
+
+    async function forceRefreshPortal() {
+      try {
+        if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); }
+        if ("serviceWorker" in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map(r => r.unregister())); }
+      } catch (e) {}
+      await loadManifest(true);
+    }
+
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) loadManifest(false); });
+    window.addEventListener("pageshow", () => loadManifest(false));
+    window.addEventListener("focus", () => loadManifest(false));
+    window.addEventListener("online", () => loadManifest(false));
+    setInterval(() => { if (!document.hidden) syncCloud(false); }, 5000);
+    setInterval(() => { if (!document.hidden) loadManifest(false); }, 30000);
+    loadManifest(false);
+  </script>
+</body>
+</html>
