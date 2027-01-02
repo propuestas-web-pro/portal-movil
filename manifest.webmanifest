@@ -1,0 +1,9 @@
+{
+  "name": "Portal Móvil · Vídeos",
+  "short_name": "Portal Vídeos",
+  "start_url": "/portal-movil/",
+  "scope": "/portal-movil/",
+  "display": "standalone",
+  "background_color": "#0a0e14",
+  "theme_color": "#0a0e14"
+}
